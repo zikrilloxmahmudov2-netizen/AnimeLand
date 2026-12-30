@@ -6,174 +6,162 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AnimeLand</title>
 <style>
-* { box-sizing: border-box; }
 body {
-  margin: 0;
-  padding: 16px;
-  background: #101020;
-  color: white;
-  font-family: Arial, sans-serif;
+  margin:0;
+  padding:16px;
+  background:#101020;
+  color:white;
+  font-family:Arial,sans-serif;
 }
-header { text-align: center; }
-h1 { color: #a78bfa; font-size: 30px; }
+h1 {color:#a78bfa;text-align:center}
 input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #454568;
-  border-radius: 10px;
-  background: #252540;
-  color: white;
-  margin: 12px 0;
-}
-button {
-  padding: 11px;
-  border: 0;
-  border-radius: 9px;
-  background: #8b5cf6;
-  color: white;
-  cursor: pointer;
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:9px;
+  background:#252540;
+  color:white;
+  box-sizing:border-box;
+  margin:12px 0;
 }
 .grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 12px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
 .anime {
-  background: #252540;
-  border-radius: 12px;
-  overflow: hidden;
-  cursor: pointer;
+  background:#252540;
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
 }
 .anime img {
-  width: 100%;
-  height: 175px;
-  object-fit: cover;
+  width:100%;
+  height:170px;
+  object-fit:cover;
 }
-.info { padding: 10px; }
-.info h3 { font-size: 15px; }
-.info p { color: #bbb; font-size: 12px; }
-#details { display: none; }
+.info {padding:10px}
+.info p {color:#bbb;font-size:12px}
+button {
+  background:#8b5cf6;
+  color:white;
+  border:0;
+  padding:11px;
+  border-radius:8px;
+  margin:4px;
+}
+#details {display:none}
 #detailImage {
-  width: 100%;
-  max-height: 380px;
-  object-fit: contain;
-  background: #252540;
-  border-radius: 12px;
+  width:100%;
+  max-height:350px;
+  object-fit:contain;
 }
-#details p { line-height: 1.6; color: #ddd; }
+#player {
+  width:100%;
+  background:black;
+  border-radius:12px;
+  margin-top:15px;
+}
 #episodes {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 8px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:5px;
 }
-#episodes button { background: #303050; }
-.small { color: #aaa; font-size: 13px; }
-#status { color: #c4b5fd; }
-@media(max-width:350px) {
-  .grid { grid-template-columns: 1fr; }
-}
+#episodes button {margin:0}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>🎌 AnimeLand</h1>
-  <p>O‘zbek anime olami</p>
-</header>
+<h1>🎌 AnimeLand</h1>
 
 <div id="home">
   <input id="search" placeholder="🔍 Anime qidirish...">
-  <button id="searchBtn">Qidirish</button>
-  <button id="loadBtn">+ Yana anime yuklash</button>
   <p id="status">Anime yuklanmoqda...</p>
   <div class="grid" id="animeList"></div>
-
-  <h2>❤️ Sevimlilar</h2>
-  <div id="favorites"></div>
+  <button id="more">Yana anime yuklash</button>
 </div>
 
 <div id="details">
   <button onclick="goBack()">⬅ Orqaga</button>
-  <h2 id="detailTitle"></h2>
-  <img id="detailImage" alt="Anime rasmi">
-  <p id="detailGenre"></p>
-  <p id="detailEpisodes"></p>
-  <p id="detailYear"></p>
-  <p id="detailDescription"></p>
-  <button id="favBtn">❤️ Sevimlilarga qo‘shish</button>
+  <h2 id="title"></h2>
+  <img id="detailImage">
+  <p id="genre"></p>
+  <p id="count"></p>
+  <p id="description"></p>
 
   <h3>📺 Qismlar</h3>
   <div id="episodes"></div>
-  <p class="small" id="videoInfo">
-    O‘zbekcha video havolasi hozircha qo‘shilmagan.
+
+  <h3>🎬 Anime video</h3>
+  <video id="player" controls playsinline></video>
+  <p id="videoStatus">
+    Video havolasi hali qo‘shilmagan.
   </p>
 </div>
 
 <script>
 const API = "https://graphql.anilist.co";
 
-let animeData = [];
 let page = 1;
+let animeData = [];
 let currentAnime = null;
-let favorites = JSON.parse(
-  localStorage.getItem("animeLandFavorites") || "[]"
-);
+
+// Ruxsatli MP4 video havolalarini shu yerga qo‘shing.
+// Misol: "Anime nomi": {1:"VIDEO_MANZILI"}
+const videos = {
+  // "Anime nomi": {
+  //   1: "https://example.com/video1.mp4",
+  //   2: "https://example.com/video2.mp4"
+  // }
+};
 
 async function loadAnime() {
-  const status = document.getElementById("status");
-  const btn = document.getElementById("loadBtn");
-
-  btn.disabled = true;
-  status.textContent = "Anime yuklanmoqda...";
-
-  const query = `
-    query ($page: Int) {
-      Page(page: $page, perPage: 50) {
-        pageInfo { hasNextPage }
-        media(type: ANIME, sort: POPULARITY_DESC) {
-          id
-          title { romaji english }
-          coverImage { large }
-          description(asHtml: false)
-          episodes
-          genres
-          seasonYear
-          siteUrl
-        }
-      }
-    }
-  `;
+  document.getElementById("status").textContent =
+    "Yuklanmoqda...";
 
   try {
-    const response = await fetch(API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const query = `
+      query ($page:Int) {
+        Page(page:$page,perPage:50) {
+          pageInfo { hasNextPage }
+          media(type:ANIME,sort:POPULARITY_DESC) {
+            id
+            title { romaji english }
+            coverImage { large }
+            description(asHtml:false)
+            episodes
+            genres
+          }
+        }
+      }
+    `;
+
+    const response = await fetch(API,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
         query,
-        variables: { page }
+        variables:{page}
       })
     });
 
-    if (!response.ok) throw new Error("API xatosi");
-
     const result = await response.json();
-    if (result.errors) throw new Error("Ma'lumot olinmadi");
-
     const items = result.data.Page.media;
+
     animeData.push(...items);
     page++;
 
     render(animeData);
 
-    status.textContent =
-      "Yuklangan anime: " + animeData.length;
+    document.getElementById("status").textContent =
+      "Anime soni: " + animeData.length;
 
-    btn.disabled = !result.data.Page.pageInfo.hasNextPage;
-    if (btn.disabled) status.textContent = "Katalog tugadi.";
-  } catch (error) {
-    status.textContent =
-      "Yuklashda xato. Internetni tekshirib, qayta urinib ko‘ring.";
-    btn.disabled = false;
+    document.getElementById("more").disabled =
+      !result.data.Page.pageInfo.hasNextPage;
+
+  } catch(e) {
+    document.getElementById("status").textContent =
+      "Internet yoki server xatosi.";
   }
 }
 
@@ -187,29 +175,19 @@ function render(list) {
 
     const img = document.createElement("img");
     img.src = anime.coverImage.large;
-    img.alt = anime.title.english || anime.title.romaji;
-    img.loading = "lazy";
 
     const info = document.createElement("div");
     info.className = "info";
 
-    const title = document.createElement("h3");
-    title.textContent =
+    const name = document.createElement("h3");
+    name.textContent =
       anime.title.english || anime.title.romaji;
 
     const genre = document.createElement("p");
     genre.textContent = (anime.genres || []).join(", ");
 
-    const btn = document.createElement("button");
-    btn.textContent = "❤️ Sevimli";
-
-    btn.onclick = event => {
-      event.stopPropagation();
-      toggleFavorite(anime.id);
-    };
-
-    info.append(title, genre, btn);
-    card.append(img, info);
+    info.append(name,genre);
+    card.append(img,info);
     card.onclick = () => showDetails(anime);
     box.appendChild(card);
   });
@@ -221,163 +199,87 @@ function showDetails(anime) {
   document.getElementById("home").style.display = "none";
   document.getElementById("details").style.display = "block";
 
-  document.getElementById("detailTitle").textContent =
+  document.getElementById("title").textContent =
     anime.title.english || anime.title.romaji;
 
   document.getElementById("detailImage").src =
     anime.coverImage.large;
 
-  document.getElementById("detailGenre").textContent =
-    "Janr: " + (anime.genres || []).join(", ");
+  document.getElementById("genre").textContent =
+    "Janr: " + anime.genres.join(", ");
 
-  document.getElementById("detailEpisodes").textContent =
-    "Qismlar soni: " + (anime.episodes || "Noma'lum");
+  document.getElementById("count").textContent =
+    "Qismlar: " + (anime.episodes || "Noma'lum");
 
-  document.getElementById("detailYear").textContent =
-    "Yil: " + (anime.seasonYear || "Noma'lum");
-
-  document.getElementById("detailDescription").textContent =
+  document.getElementById("description").textContent =
     anime.description || "Tavsif mavjud emas.";
 
-  const ep = document.getElementById("episodes");
-  ep.innerHTML = "";
+  const box = document.getElementById("episodes");
+  box.innerHTML = "";
 
-  const count = Math.min(anime.episodes || 0, 300);
+  const total = Math.min(anime.episodes || 0,300);
 
-  if (count === 0) {
-    ep.textContent = "Qismlar soni ko‘rsatilmagan.";
-  } else {
-    for (let i = 1; i <= count; i++) {
-      const b = document.createElement("button");
-      b.textContent = i + "-qism";
-      b.onclick = () => {
-        document.getElementById("videoInfo").textContent =
-          i + "-qism uchun o‘zbekcha video havolasi hali qo‘shilmagan.";
-      };
-      ep.appendChild(b);
-    }
+  for(let i=1;i<=total;i++) {
+    const btn = document.createElement("button");
+    btn.textContent = i;
+    btn.onclick = () => playEpisode(anime,i);
+    box.appendChild(btn);
   }
 
-  document.getElementById("favBtn").textContent =
-    favorites.includes(anime.id)
-      ? "💔 Sevimlilardan olib tashlash"
-      : "❤️ Sevimlilarga qo‘shish";
+  stopVideo();
+  window.scrollTo(0,0);
+}
 
-  window.scrollTo(0, 0);
+function playEpisode(anime,episode) {
+  const name = anime.title.english || anime.title.romaji;
+  const url = videos[name]?.[episode];
+
+  const player = document.getElementById("player");
+  const status = document.getElementById("videoStatus");
+
+  if(!url) {
+    stopVideo();
+    status.textContent =
+      episode + "-qism uchun o‘zbekcha video havolasi hali ulanmagan.";
+    return;
+  }
+
+  player.src = url;
+  player.load();
+  player.play().catch(() => {
+    status.textContent = "Videoni ochib bo‘lmadi.";
+  });
+
+  status.textContent = name + " — " + episode + "-qism";
+}
+
+function stopVideo() {
+  const player = document.getElementById("player");
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  document.getElementById("videoStatus").textContent =
+    "Video tanlanmagan.";
 }
 
 function goBack() {
+  stopVideo();
   document.getElementById("details").style.display = "none";
   document.getElementById("home").style.display = "block";
-  window.scrollTo(0, 0);
 }
 
-function toggleFavorite(id) {
-  if (favorites.includes(id)) {
-    favorites = favorites.filter(x => x !== id);
-  } else {
-    favorites.push(id);
-  }
+document.getElementById("more").onclick = loadAnime;
 
-  localStorage.setItem(
-    "animeLandFavorites",
-    JSON.stringify(favorites)
-  );
+document.getElementById("search").addEventListener("input",e => {
+  const q = e.target.value.toLowerCase();
 
-  showFavorites();
+  render(animeData.filter(a =>
+    (a.title.english || a.title.romaji)
+      .toLowerCase().includes(q)
+  ));
+});
 
-  if (currentAnime) {
-    document.getElementById("favBtn").textContent =
-      favorites.includes(currentAnime.id)
-        ? "💔 Sevimlilardan olib tashlash"
-        : "❤️ Sevimlilarga qo‘shish";
-  }
-}
-
-function showFavorites() {
-  const box = document.getElementById("favorites");
-  box.innerHTML = "";
-
-  const items = animeData.filter(a => favorites.includes(a.id));
-
-  if (!items.length) {
-    box.textContent = "Hozircha sevimlilar yo‘q.";
-    return;
-  }
-
-  items.forEach(a => {
-    const p = document.createElement("p");
-    p.textContent = "❤️ " + (a.title.english || a.title.romaji);
-    box.appendChild(p);
-  });
-}
-
-async function searchAnime() {
-  const value = document.getElementById("search").value.trim();
-
-  if (!value) {
-    render(animeData);
-    return;
-  }
-
-  document.getElementById("status").textContent =
-    "Qidirilmoqda...";
-
-  try {
-    const query = `
-      query ($search: String) {
-        Page(page: 1, perPage: 50) {
-          media(type: ANIME, search: $search) {
-            id
-            title { romaji english }
-            coverImage { large }
-            description(asHtml: false)
-            episodes
-            genres
-            seasonYear
-            siteUrl
-          }
-        }
-      }
-    `;
-
-    const response = await fetch(API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        query,
-        variables: { search: value }
-      })
-    });
-
-    const result = await response.json();
-    const items = result.data.Page.media;
-
-    render(items);
-    document.getElementById("status").textContent =
-      "Topilgan anime: " + items.length;
-  } catch (error) {
-    document.getElementById("status").textContent =
-      "Qidiruvda xato yuz berdi.";
-  }
-}
-
-document.getElementById("loadBtn").onclick = loadAnime;
-document.getElementById("searchBtn").onclick = searchAnime;
-
-document.getElementById("search").addEventListener(
-  "keydown", event => {
-    if (event.key === "Enter") searchAnime();
-  }
-);
-
-document.getElementById("favBtn").onclick = () => {
-  if (currentAnime) toggleFavorite(currentAnime.id);
-};
-
-showFavorites();
 loadAnime();
 </script>
-
 </body>
 </html>
