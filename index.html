@@ -5,6 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AnimeLand</title>
+
+<!-- Three.js uchun to'g'ri ulanish -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#100d1c;color:white;font-family:Arial}
@@ -42,11 +53,14 @@ input,select{width:100%;padding:12px;background:#211a33;color:white;border:1px s
 #detail img{width:130px;border-radius:10px}
 #message{display:none;position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#45315f;padding:13px;border-radius:12px;z-index:20}
 footer{text-align:center;padding:25px;color:#8e819f}
-@media(max-width:500px){#scene{height:400px}.controls{grid-template-columns:1fr}}
+@media(max-width:500px){
+ #scene{height:400px}
+ .controls{grid-template-columns:1fr}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div class="logo">✦ AnimeLand</div>
  <nav>
@@ -88,16 +102,15 @@ footer{text-align:center;padding:25px;color:#8e819f}
  <div class="panel">
   <div id="scene"></div>
   <div class="scene-note">Barmog‘ingiz bilan personajni aylantiring. Ikki barmoq bilan kattalashtiring.</div>
-  <div class="row">
-   <button onclick="rotateCharacter(-0.5)">↶ Chapga</button>
-   <button onclick="rotateCharacter(0.5)">↷ O‘ngga</button>
-   <button onclick="resetCamera()">⟲ Qaytarish</button>
-  </div>
+  <button onclick="rotateCharacter(-0.5)">↶ Chapga</button>
+  <button onclick="rotateCharacter(0.5)">↷ O‘ngga</button>
+  <button onclick="resetCamera()">⟲ Qaytarish</button>
  </div>
 
  <div class="panel">
   <h3>Personajni kiyintirish</h3>
   <div class="controls">
+
    <div><label>Soch rangi</label>
     <select id="hair" onchange="changeLook('hair',this.value)">
      <option value="#c8cbd6">Kumush</option>
@@ -108,6 +121,7 @@ footer{text-align:center;padding:25px;color:#8e819f}
      <option value="#b83d55">Qizil</option>
     </select>
    </div>
+
    <div><label>Ko‘z rangi</label>
     <select id="eyes" onchange="changeLook('eyes',this.value)">
      <option value="#55a8e8">Muzdek ko‘k</option>
@@ -117,6 +131,7 @@ footer{text-align:center;padding:25px;color:#8e819f}
      <option value="#24202b">Qora</option>
     </select>
    </div>
+
    <div><label>Ustki kiyim</label>
     <select id="outfit" onchange="changeLook('outfit',this.value)">
      <option value="#e6e7ee">Oq-kumush</option>
@@ -127,6 +142,7 @@ footer{text-align:center;padding:25px;color:#8e819f}
      <option value="#a477ce">Binafsha</option>
     </select>
    </div>
+
    <div><label>Shim</label>
     <select id="pants" onchange="changeLook('pants',this.value)">
      <option value="#24232d">Qora</option>
@@ -135,6 +151,7 @@ footer{text-align:center;padding:25px;color:#8e819f}
      <option value="#55436d">Binafsha</option>
     </select>
    </div>
+
    <div><label>Oyoq kiyim</label>
     <select id="shoes" onchange="changeLook('shoes',this.value)">
      <option value="#17151d">Qora</option>
@@ -143,6 +160,7 @@ footer{text-align:center;padding:25px;color:#8e819f}
      <option value="#8c3e62">Qizil</option>
     </select>
    </div>
+
    <div><label>Soch uslubi</label>
     <select id="hairStyle" onchange="changeLook('hairStyle',this.value)">
      <option value="messy">Tartibsiz</option>
@@ -150,12 +168,14 @@ footer{text-align:center;padding:25px;color:#8e819f}
      <option value="long">Uzun</option>
     </select>
    </div>
+
    <div><label>Ko‘zoynak</label>
     <select id="glasses" onchange="changeLook('glasses',this.value)">
      <option value="no">Yo‘q</option>
      <option value="yes">Bor</option>
     </select>
    </div>
+
    <div><label>Sharf</label>
     <select id="scarf" onchange="changeLook('scarf',this.value)">
      <option value="#17151d">Qora</option>
@@ -173,7 +193,7 @@ footer{text-align:center;padding:25px;color:#8e819f}
  <h2>🛍 Jangchi do‘koni</h2>
  <div class="panel">
   <h3>💰 Coin: <span class="coin" id="shopCoins">0</span></h3>
-  <p class="muted">Buyumlarni sotib oling, keyin personajingizga kiydiring.</p>
+  <p class="muted">Buyumlarni sotib oling va personajingizga kiydiring.</p>
  </div>
  <div id="shopItems" class="shop-grid"></div>
 </section>
@@ -190,11 +210,12 @@ footer{text-align:center;padding:25px;color:#8e819f}
  </div>
  <div class="panel">
   <h3>Coin yig‘ish</h3>
-  <p>Har bir yangi ko‘rilgan qism uchun 10 coin beriladi.</p>
+  <p>Har bir yangi belgilangan qism uchun 10 coin beriladi.</p>
  </div>
 </section>
 
 </main>
+
 <footer>AnimeLand © 2026</footer>
 <div id="message"></div>
 
@@ -210,8 +231,7 @@ function freshData(){
    shoes:'#17151d',hairStyle:'messy',
    glasses:'no',scarf:'#17151d'
   },
-  owned:['default'],
-  equipped:[]
+  owned:['default']
  };
 }
 
@@ -225,26 +245,36 @@ data.avatar={...freshData().avatar,...(data.avatar||{})};
 data.watched=data.watched||[];
 data.favorites=data.favorites||[];
 data.owned=data.owned||['default'];
-data.equipped=data.equipped||[];
 
 function save(){
  localStorage.setItem(KEY,JSON.stringify(data));
  updateStats();
 }
+
 function notify(msg){
  const el=document.getElementById('message');
- el.textContent=msg;el.style.display='block';
+ el.textContent=msg;
+ el.style.display='block';
  setTimeout(()=>el.style.display='none',2200);
 }
+
 function showPage(id){
  document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));
  document.getElementById(id).classList.add('active');
+
  if(id==='favorites')renderFavorites();
- if(id==='character'){syncControls();init3D();}
+
+ if(id==='character'){
+  syncControls();
+  if(window.init3D)window.init3D();
+ }
+
  if(id==='shop')renderShop();
+
  updateStats();
  window.scrollTo(0,0);
 }
+
 function updateStats(){
  document.getElementById('shopCoins').textContent=data.coins;
  document.getElementById('profileCoins').textContent=data.coins;
@@ -253,83 +283,116 @@ function updateStats(){
  document.getElementById('favCount').textContent=data.favorites.length;
  document.getElementById('userName').value=data.name||'';
 }
-function saveName(v){data.name=v.trim();save()}
+
+function saveName(v){
+ data.name=v.trim();
+ save();
+}
+
 function syncControls(){
  Object.keys(data.avatar).forEach(k=>{
   const el=document.getElementById(k);
   if(el)el.value=data.avatar[k];
  });
 }
+
 function changeLook(k,v){
- data.avatar[k]=v;save();buildCharacter();
+ data.avatar[k]=v;
+ save();
+ if(window.buildCharacter)window.buildCharacter();
 }
+
 function rotateCharacter(v){
  if(window.characterGroup)window.characterGroup.rotation.y+=v;
 }
+
 function resetCamera(){
  if(window.camera&&window.controls){
-  camera.position.set(0,2.3,7);
-  controls.target.set(0,1.6,0);
-  controls.update();
+  window.camera.position.set(0,2.3,7);
+  window.controls.target.set(0,1.6,0);
+  window.controls.update();
  }
 }
 </script>
 
+<!-- 3D PERSONAJ -->
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 let scene,camera,renderer,controls,character;
-let ready=false;
-let animationFrame;
+let started=false;
 
 window.characterGroup=null;
 window.camera=null;
 window.controls=null;
 
-const mat=(color,roughness=.7)=>new THREE.MeshStandardMaterial({color,roughness});
-function sphere(parent,x,y,z,sx,sy,sz,color){
- const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,20),mat(color));
- m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;
+function material(color){
+ return new THREE.MeshStandardMaterial({color,roughness:.7});
 }
-function box(parent,x,y,z,sx,sy,sz,color,rx=0,ry=0,rz=0){
- const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));
- m.position.set(x,y,z);m.rotation.set(rx,ry,rz);parent.add(m);return m;
+
+function box(p,x,y,z,sx,sy,sz,color,rx=0,ry=0,rz=0){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material(color));
+ m.position.set(x,y,z);
+ m.rotation.set(rx,ry,rz);
+ m.castShadow=true;
+ p.add(m);
+ return m;
 }
-function cylinder(parent,x,y,z,rt,rb,h,color){
- const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,12),mat(color));
- m.position.set(x,y,z);parent.add(m);return m;
+
+function sphere(p,x,y,z,sx,sy,sz,color){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,20),material(color));
+ m.position.set(x,y,z);
+ m.scale.set(sx,sy,sz);
+ m.castShadow=true;
+ p.add(m);
+ return m;
 }
-function cone(parent,x,y,z,r,h,color,rx=0,rz=0){
- const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,7),mat(color));
- m.position.set(x,y,z);m.rotation.x=rx;m.rotation.z=rz;parent.add(m);return m;
+
+function cylinder(p,x,y,z,rt,rb,h,color){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,12),material(color));
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ p.add(m);
+ return m;
 }
-function line(parent,a,b,r,color){
- const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b);
- const direction=new THREE.Vector3().subVectors(end,start);
- const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,direction.length(),10),mat(color));
+
+function line(p,a,b,r,color){
+ const start=new THREE.Vector3(...a);
+ const end=new THREE.Vector3(...b);
+ const d=new THREE.Vector3().subVectors(end,start);
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),10),material(color));
  m.position.copy(start).add(end).multiplyScalar(.5);
- m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());
- parent.add(m);
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+ m.castShadow=true;
+ p.add(m);
 }
 
 function init3D(){
  const host=document.getElementById('scene');
  if(!host)return;
- if(!renderer){
+
+ if(!started){
+  started=true;
+
   scene=new THREE.Scene();
   scene.background=new THREE.Color('#27213a');
-  scene.fog=new THREE.Fog('#27213a',10,24);
+  scene.fog=new THREE.Fog('#27213a',12,25);
 
   camera=new THREE.PerspectiveCamera(35,1,.1,100);
   camera.position.set(0,2.3,7);
   window.camera=camera;
 
-  renderer=new THREE.WebGLRenderer({antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  try{
+   renderer=new THREE.WebGLRenderer({antialias:true});
+  }catch(error){
+   host.innerHTML='<p style="padding:20px">Telefoningizda 3D grafikani ishga tushirib bo‘lmadi. Brauzeringizni yangilang.</p>';
+   return;
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   host.appendChild(renderer.domElement);
 
   controls=new OrbitControls(camera,renderer.domElement);
@@ -341,28 +404,32 @@ function init3D(){
   window.controls=controls;
 
   scene.add(new THREE.HemisphereLight(0xdde8ff,0x493454,2));
+
   const light=new THREE.DirectionalLight(0xffffff,3);
   light.position.set(4,7,5);
   light.castShadow=true;
   scene.add(light);
 
   const floor=new THREE.Mesh(
-   new THREE.CircleGeometry(8,64),
-   mat('#d5d9e7')
+   new THREE.CircleGeometry(8,48),
+   material('#d5d9e7')
   );
   floor.rotation.x=-Math.PI/2;
   floor.position.y=-.06;
   floor.receiveShadow=true;
   scene.add(floor);
 
-  for(let i=0;i<20;i++){
-   const x=(Math.random()-.5)*15;
-   const z=-2-Math.random()*9;
+  // Qorli tog'lar
+  for(let i=0;i<16;i++){
    const mountain=new THREE.Mesh(
-    new THREE.ConeGeometry(1+Math.random()*1.4,2+Math.random()*3,5),
-    mat('#a7b5d2')
+    new THREE.ConeGeometry(1+Math.random()*1.3,2+Math.random()*2.5,5),
+    material('#a7b5d2')
    );
-   mountain.position.set(x,1,z);
+   mountain.position.set(
+    (Math.random()-.5)*15,
+    1,
+    -3-Math.random()*8
+   );
    scene.add(mountain);
   }
 
@@ -370,161 +437,178 @@ function init3D(){
   resize3D();
   animate();
  }
+
  buildCharacter();
 }
+
 function resize3D(){
+ if(!renderer)return;
  const host=document.getElementById('scene');
- if(!renderer||!host)return;
- const w=host.clientWidth,h=host.clientHeight;
- camera.aspect=w/h;
+ if(!host||!host.clientWidth)return;
+ camera.aspect=host.clientWidth/host.clientHeight;
  camera.updateProjectionMatrix();
- renderer.setSize(w,h,false);
+ renderer.setSize(host.clientWidth,host.clientHeight,false);
 }
+
 function animate(){
- animationFrame=requestAnimationFrame(animate);
+ requestAnimationFrame(animate);
  if(controls)controls.update();
  if(renderer&&scene&&camera)renderer.render(scene,camera);
 }
 
-window.buildCharacter=buildCharacter;
-
 function buildCharacter(){
  if(!scene)return;
+
  if(character)scene.remove(character);
 
  const a=window.getAvatar();
- character=new THREE.Group();
- scene.add(character);
- window.characterGroup=character;
+ const g=new THREE.Group();
+ character=g;
+ scene.add(g);
+ window.characterGroup=g;
 
  const skin='#efbd9e';
  const hair=a.hair;
  const coat=a.outfit;
  const pants=a.pants;
  const shoes=a.shoes;
- const scarf=a.scarf;
 
  // Oyoqlar
- box(character,-.25,.72,0,.32,.95,.37,pants,-.04,0,.03);
- box(character,.25,.72,0,.32,.95,.37,pants,.04,0,-.03);
-
- // Tizza va etik detali
- box(character,-.25,.32,.04,.34,.12,.39,coat);
- box(character,.25,.32,.04,.34,.12,.39,coat);
+ box(g,-.25,.72,0,.32,.95,.37,pants,-.04,0,.03);
+ box(g,.25,.72,0,.32,.95,.37,pants,.04,0,-.03);
 
  // Krossovkalar
- box(character,-.25,.12,.12,.45,.23,.65,shoes);
- box(character,.25,.12,.12,.45,.23,.65,shoes);
- box(character,-.25,.025,.13,.46,.055,.67,'#d6d4dc');
- box(character,.25,.025,.13,.46,.055,.67,'#d6d4dc');
+ box(g,-.25,.12,.12,.45,.23,.65,shoes);
+ box(g,.25,.12,.12,.45,.23,.65,shoes);
+ box(g,-.25,.025,.13,.46,.055,.67,'#d6d4dc');
+ box(g,.25,.025,.13,.46,.055,.67,'#d6d4dc');
 
- // Bel
- cylinder(character,0,1.23,0,.36,.4,.3,pants);
-
- // Tana va palto
- box(character,0,1.75,0,1.05,1.15,.48,coat);
- box(character,-.28,1.7,.255,.43,1.12,.04,'#f5f4f8');
- box(character,.28,1.7,.255,.43,1.12,.04,'#f5f4f8');
+ // Bel va tana
+ cylinder(g,0,1.23,0,.36,.4,.3,pants);
+ box(g,0,1.75,0,1.05,1.15,.48,coat);
 
  // Palto etaklari
- box(character,-.31,1.05,0,.42,.62,.45,coat,0,0,.04);
- box(character,.31,1.05,0,.42,.62,.45,coat,0,0,-.04);
+ box(g,-.31,1.05,0,.42,.62,.45,coat,0,0,.04);
+ box(g,.31,1.05,0,.42,.62,.45,coat,0,0,-.04);
 
- // Qo‘llar
- line(character,[-.65,2.15,0],[-.88,1.42,0],.16,coat);
- line(character,[.65,2.15,0],[.88,1.42,0],.16,coat);
- sphere(character,-.88,1.38,0,.13,.14,.13,skin);
- sphere(character,.88,1.38,0,.13,.14,.13,skin);
+ // Qo'llar
+ line(g,[-.65,2.15,0],[-.88,1.42,0],.16,coat);
+ line(g,[.65,2.15,0],[.88,1.42,0],.16,coat);
+ sphere(g,-.88,1.38,0,.13,.14,.13,skin);
+ sphere(g,.88,1.38,0,.13,.14,.13,skin);
 
  // Yelka
- sphere(character,-.58,2.17,0,.28,.25,.3,coat);
- sphere(character,.58,2.17,0,.28,.25,.3,coat);
+ sphere(g,-.58,2.17,0,.28,.25,.3,coat);
+ sphere(g,.58,2.17,0,.28,.25,.3,coat);
 
- // Bo‘yin
- cylinder(character,0,2.45,0,.15,.16,.32,skin);
-
- // Bosh
- sphere(character,0,2.95,0,.48,.58,.42,skin);
+ // Bo'yin va bosh
+ cylinder(g,0,2.45,0,.15,.16,.32,skin);
+ sphere(g,0,2.95,0,.48,.58,.42,skin);
 
  // Quloqlar
- sphere(character,-.46,2.93,0,.10,.17,.10,skin);
- sphere(character,.46,2.93,0,.10,.17,.10,skin);
+ sphere(g,-.46,2.93,0,.1,.17,.1,skin);
+ sphere(g,.46,2.93,0,.1,.17,.1,skin);
 
- // Soch orqa qismi
- sphere(character,0,3.25,-.12,.51,.43,.45,hair);
+ // Soch
+ sphere(g,0,3.25,-.12,.51,.43,.45,hair);
+
  if(a.hairStyle==='long'){
-  box(character,-.43,2.75,-.08,.17,.9,.23,hair);
-  box(character,.43,2.75,-.08,.17,.9,.23,hair);
+  box(g,-.43,2.75,-.08,.17,.9,.23,hair);
+  box(g,.43,2.75,-.08,.17,.9,.23,hair);
  }
+
  if(a.hairStyle==='messy'){
   for(let i=0;i<9;i++){
    const angle=i/9*Math.PI*2;
-   cone(character,Math.cos(angle)*.3,3.53,Math.sin(angle)*.25-.05,.16,.42,hair,.15,Math.cos(angle)*.5);
+   const m=new THREE.Mesh(
+    new THREE.ConeGeometry(.16,.42,7),
+    material(hair)
+   );
+   m.position.set(
+    Math.cos(angle)*.3,
+    3.53,
+    Math.sin(angle)*.25-.05
+   );
+   m.rotation.z=Math.cos(angle)*.5;
+   g.add(m);
   }
  }else{
   for(let i=0;i<5;i++){
-   cone(character,-.32+i*.16,3.52,.05,.15,.35,hair,.12,(i-2)*.12);
+   const m=new THREE.Mesh(
+    new THREE.ConeGeometry(.15,.35,7),
+    material(hair)
+   );
+   m.position.set(-.32+i*.16,3.52,.05);
+   m.rotation.z=(i-2)*.12;
+   g.add(m);
   }
  }
 
- // Yuz va ko‘zlar
- sphere(character,-.19,3.02,.375,.105,.13,.055,a.eyes);
- sphere(character,.19,3.02,.375,.105,.13,.055,a.eyes);
- sphere(character,-.19,3.04,.42,.035,.05,.025,'#ffffff');
- sphere(character,.19,3.04,.42,.035,.05,.025,'#ffffff');
+ // Ko'zlar
+ sphere(g,-.19,3.02,.375,.105,.13,.055,a.eyes);
+ sphere(g,.19,3.02,.375,.105,.13,.055,a.eyes);
+ sphere(g,-.19,3.04,.42,.035,.05,.025,'#ffffff');
+ sphere(g,.19,3.04,.42,.035,.05,.025,'#ffffff');
 
  // Qoshlar
- line(character,[-.31,3.22,.38],[-.08,3.20,.39],.025,hair);
- line(character,[.08,3.20,.39],[.31,3.22,.38],.025,hair);
+ line(g,[-.31,3.22,.38],[-.08,3.20,.39],.025,hair);
+ line(g,[.08,3.20,.39],[.31,3.22,.38],.025,hair);
 
  // Burun va tabassum
- sphere(character,0,2.89,.43,.035,.045,.035,'#c98e7a');
- line(character,[-.1,2.78,.42],[0,2.75,.44],.012,'#984e55');
- line(character,[0,2.75,.44],[.1,2.78,.42],.012,'#984e55');
+ sphere(g,0,2.89,.43,.035,.045,.035,'#c98e7a');
+ line(g,[-.1,2.78,.42],[0,2.75,.44],.012,'#984e55');
+ line(g,[0,2.75,.44],[.1,2.78,.42],.012,'#984e55');
 
- // Ko‘zoynak
+ // Ko'zoynak
  if(a.glasses==='yes'){
-  const black='#17131f';
-  box(character,-.19,3.02,.46,.27,.19,.035,black);
-  box(character,.19,3.02,.46,.27,.19,.035,black);
-  line(character,[-.05,3.02,.48],[.05,3.02,.48],.018,black);
+  box(g,-.19,3.02,.46,.27,.19,.035,'#17131f');
+  box(g,.19,3.02,.46,.27,.19,.035,'#17131f');
+  line(g,[-.05,3.02,.48],[.05,3.02,.48],.018,'#17131f');
  }
 
  // Sharf
- if(scarf!=='none'){
-  cylinder(character,0,2.47,0,.28,.28,.18,scarf);
-  box(character,.2,2.27,.25,.16,.48,.12,scarf,.12,0,-.1);
+ if(a.scarf!=='none'){
+  cylinder(g,0,2.47,0,.28,.28,.18,a.scarf);
+  box(g,.2,2.27,.25,.16,.48,.12,a.scarf,.12,0,-.1);
  }
 
- // Qilichlar orqa tomonda
+ // Ikki qilich
  for(const side of [-1,1]){
-  line(character,[side*.35,1.5,-.28],[side*.75,2.45,-.28],.045,'#a9b8d8');
-  line(character,[side*.32,1.45,-.28],[side*.4,1.25,-.28],.055,'#5b3e35');
-  line(character,[side*.35,1.5,-.28],[side*.12,1.7,-.28],.035,'#d6c7a0');
+  line(g,[side*.35,1.5,-.28],[side*.75,2.45,-.28],.045,'#a9b8d8');
+  line(g,[side*.32,1.45,-.28],[side*.4,1.25,-.28],.055,'#5b3e35');
  }
 
- // Oq yaltirash detallari
+ // Palto bezaklari
  for(const side of [-1,1]){
-  box(character,side*.3,1.65,.28,.035,.65,.025,'#b5bfd5');
+  box(g,side*.3,1.65,.28,.035,.65,.025,'#b5bfd5');
  }
- character.position.y=0;
 }
+
+window.init3D=init3D;
+window.buildCharacter=buildCharacter;
 </script>
 
 <script>
 window.getAvatar=()=>data.avatar;
 
-let page=1,currentSearch='';
+let page=1;
+let currentSearch='';
 
 async function fetchAnime(){
  const q=currentSearch
  ?`query($page:Int,$search:String){Page(page:$page,perPage:20){media(search:$search,type:ANIME,sort:POPULARITY_DESC){id title{romaji english} coverImage{large} episodes description genres}}}`
  :`query($page:Int){Page(page:$page,perPage:20){media(type:ANIME,sort:POPULARITY_DESC){id title{romaji english} coverImage{large} episodes description genres}}}`;
+
  document.getElementById('catalog').innerHTML='Yuklanmoqda...';
+
  try{
   const r=await fetch('https://graphql.anilist.co',{
-   method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({query:q,variables:currentSearch?{page,search:currentSearch}:{page}})
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    query:q,
+    variables:currentSearch?{page,search:currentSearch}:{page}
+   })
   });
   const j=await r.json();
   renderCatalog(j.data.Page.media);
@@ -532,67 +616,145 @@ async function fetchAnime(){
   document.getElementById('catalog').textContent='Internetni tekshiring.';
  }
 }
+
 function renderCatalog(list){
- const box=document.getElementById('catalog');box.innerHTML='';
+ const box=document.getElementById('catalog');
+ box.innerHTML='';
+
  list.forEach(a=>{
-  const c=document.createElement('div');c.className='card';
-  c.innerHTML=`<img src="${a.coverImage.large}"><div class="card-info"><h3>${a.title.english||a.title.romaji}</h3><p class="muted">${a.episodes||'?'} qism</p></div>`;
-  c.onclick=()=>openAnime(a.id);box.appendChild(c);
+  const c=document.createElement('div');
+  c.className='card';
+  c.innerHTML=`
+   <img src="${a.coverImage.large}">
+   <div class="card-info">
+    <h3>${a.title.english||a.title.romaji}</h3>
+    <p class="muted">${a.episodes||'?'} qism</p>
+   </div>`;
+  c.onclick=()=>openAnime(a.id);
+  box.appendChild(c);
  });
 }
+
 function searchAnime(){
- currentSearch=document.getElementById('searchInput').value.trim();page=1;fetchAnime();
+ currentSearch=document.getElementById('searchInput').value.trim();
+ page=1;
+ fetchAnime();
 }
-function loadMore(){page++;fetchAnime()}
+
+function loadMore(){
+ page++;
+ fetchAnime();
+}
 
 async function openAnime(id){
  showPage('detail');
  const box=document.getElementById('detailContent');
  box.innerHTML='Yuklanmoqda...';
+
  try{
   const q=`query($id:Int){Media(id:$id,type:ANIME){id title{romaji english} coverImage{large} episodes description genres}}`;
-  const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:{id}})});
+  const r=await fetch('https://graphql.anilist.co',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({query:q,variables:{id}})
+  });
+
   const a=(await r.json()).data.Media;
   const title=a.title.english||a.title.romaji;
-  let html=`<div style="display:flex;gap:15px;flex-wrap:wrap"><img src="${a.coverImage.large}"><div><h2>${title}</h2><p>${a.episodes||'?'} qism</p><p>${(a.genres||[]).join(', ')}</p><button onclick="toggleFavorite(${a.id})">${data.favorites.includes(a.id)?'♡ Olib tashlash':'♡ Sevimlilarga'}</button></div></div>
-  <h3>Anime haqida</h3><p>${(a.description||'Ma’lumot yo‘q').replace(/<[^>]*>/g,'')}</p><h3>Qismlar</h3><p class="muted">Ko‘rilgan qismlarni belgilang. Bu tugmalar video emas.</p>`;
+
+  let html=`
+   <div style="display:flex;gap:15px;flex-wrap:wrap">
+    <img src="${a.coverImage.large}">
+    <div>
+     <h2>${title}</h2>
+     <p>${a.episodes||'?'} qism</p>
+     <p>${(a.genres||[]).join(', ')}</p>
+     <button onclick="toggleFavorite(${a.id})">
+      ${data.favorites.includes(a.id)?'♡ Olib tashlash':'♡ Sevimlilarga'}
+     </button>
+    </div>
+   </div>
+   <h3>Anime haqida</h3>
+   <p>${(a.description||'Ma’lumot yo‘q').replace(/<[^>]*>/g,'')}</p>
+   <h3>Qismlar</h3>
+   <p class="muted">Bu tugmalar video emas, ko‘rilgan qismlarni belgilash uchun.</p>`;
+
   for(let i=1;i<=Math.min(a.episodes||12,100);i++){
-   const k=a.id+'-'+i,done=data.watched.includes(k);
-   html+=`<span class="episode ${done?'done':''}">${i}-qism<br><button ${done?'disabled':''} onclick="watchEpisode('${k}')">${done?'✓ Ko‘rilgan':'+10 coin'}</button></span>`;
+   const k=a.id+'-'+i;
+   const done=data.watched.includes(k);
+   html+=`
+    <span class="episode ${done?'done':''}">
+     ${i}-qism<br>
+     <button ${done?'disabled':''} onclick="watchEpisode('${k}')">
+      ${done?'✓ Ko‘rilgan':'+10 coin'}
+     </button>
+    </span>`;
   }
+
   box.innerHTML=html;
- }catch(e){box.textContent='Anime ma’lumotlarini yuklab bo‘lmadi.'}
-}
-function watchEpisode(k){
- if(data.watched.includes(k))return;
- data.watched.push(k);data.coins+=10;save();
- notify('+10 coin! 💰');openAnime(Number(k.split('-')[0]));
-}
-function toggleFavorite(id){
- if(data.favorites.includes(id))data.favorites=data.favorites.filter(x=>x!==id);
- else data.favorites.push(id);
- save();openAnime(id);
-}
-async function renderFavorites(){
- const box=document.getElementById('favoriteList');
- if(!data.favorites.length){box.innerHTML='Sevimlilar hali yo‘q.';return}
- box.innerHTML='Yuklanmoqda...';
- try{
-  const q=`query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME){id title{romaji english} coverImage{large}}}}`;
-  const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:{ids:data.favorites}})});
-  const j=await r.json();renderCatalogFavorites(j.data.Page.media);
- }catch(e){box.textContent='Yuklashda xatolik.'}
-}
-function renderCatalogFavorites(list){
- const box=document.getElementById('favoriteList');box.innerHTML='';
- list.forEach(a=>{
-  const c=document.createElement('div');c.className='card';
-  c.innerHTML=`<img src="${a.coverImage.large}"><div class="card-info"><h3>${a.title.english||a.title.romaji}</h3></div>`;
-  c.onclick=()=>openAnime(a.id);box.appendChild(c);
- });
+ }catch(e){
+  box.textContent='Anime ma’lumotlarini yuklab bo‘lmadi.';
+ }
 }
 
-// Do‘kon
+function watchEpisode(k){
+ if(data.watched.includes(k))return;
+ data.watched.push(k);
+ data.coins+=10;
+ save();
+ notify('+10 coin! 💰');
+ openAnime(Number(k.split('-')[0]));
+}
+
+function toggleFavorite(id){
+ if(data.favorites.includes(id)){
+  data.favorites=data.favorites.filter(x=>x!==id);
+ }else{
+  data.favorites.push(id);
+ }
+ save();
+ openAnime(id);
+}
+
+async function renderFavorites(){
+ const box=document.getElementById('favoriteList');
+
+ if(!data.favorites.length){
+  box.innerHTML='Sevimlilar hali yo‘q.';
+  return;
+ }
+
+ box.innerHTML='Yuklanmoqda...';
+
+ try{
+  const q=`query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME){id title{romaji english} coverImage{large}}}}`;
+  const r=await fetch('https://graphql.anilist.co',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({query:q,variables:{ids:data.favorites}})
+  });
+
+  const j=await r.json();
+  const list=j.data.Page.media;
+  box.innerHTML='';
+
+  list.forEach(a=>{
+   const c=document.createElement('div');
+   c.className='card';
+   c.innerHTML=`
+    <img src="${a.coverImage.large}">
+    <div class="card-info">
+     <h3>${a.title.english||a.title.romaji}</h3>
+    </div>`;
+   c.onclick=()=>openAnime(a.id);
+   box.appendChild(c);
+  });
+ }catch(e){
+  box.textContent='Yuklashda xatolik.';
+ }
+}
+
+// DO'KON
 const items=[
  {id:'coatblack',type:'outfit',name:'Qora palto',emoji:'🧥',price:40,value:'#22212c'},
  {id:'coatblue',type:'outfit',name:'Ko‘k palto',emoji:'🧥',price:40,value:'#4169a8'},
@@ -607,33 +769,51 @@ const items=[
  {id:'hairpurple',type:'hair',name:'Binafsha soch',emoji:'💜',price:35,value:'#8b3eae'},
  {id:'hairred',type:'hair',name:'Qizil soch',emoji:'❤️',price:35,value:'#b83d55'},
  {id:'glasses',type:'glasses',name:'Ko‘zoynak',emoji:'🤓',price:20,value:'yes'},
- {id:'scarfblue',type:'scarf',name:'Ko‘k sharf',emoji:'🧣',price:25,value:'#4169a8'},
+ {id:'scarfblue',type:'scarf',name:'Ko‘k sharf',emoji:'🧣',price:25,value:'#4168a1'},
  {id:'scarfred',type:'scarf',name:'Qizil sharf',emoji:'🧣',price:25,value:'#8c3e62'},
  {id:'scarfwhite',type:'scarf',name:'Oq sharf',emoji:'🧣',price:25,value:'#e9e9ed'}
 ];
 
 function renderShop(){
- const box=document.getElementById('shopItems');box.innerHTML='';
+ const box=document.getElementById('shopItems');
+ box.innerHTML='';
+
  items.forEach(it=>{
   const owned=data.owned.includes(it.id);
-  const c=document.createElement('div');c.className='shop-item';
-  c.innerHTML=`<div class="emoji">${it.emoji}</div><b>${it.name}</b><p class="coin">💰 ${it.price}</p><button>${owned?'Kiyish':'Sotib olish'}</button>`;
+  const c=document.createElement('div');
+  c.className='shop-item';
+
+  c.innerHTML=`
+   <div class="emoji">${it.emoji}</div>
+   <b>${it.name}</b>
+   <p class="coin">💰 ${it.price}</p>
+   <button>${owned?'Kiyish':'Sotib olish'}</button>`;
+
   c.querySelector('button').onclick=()=>owned?equipItem(it):buyItem(it);
   box.appendChild(c);
  });
 }
+
 function buyItem(it){
- if(data.coins<it.price){notify('Coin yetarli emas!');return}
+ if(data.coins<it.price){
+  notify('Coin yetarli emas!');
+  return;
+ }
+
  data.coins-=it.price;
  data.owned.push(it.id);
  equipItem(it);
  notify('Xarid qilindi!');
 }
+
 function equipItem(it){
- data.avatar[it.type]=it.value;
  if(!data.owned.includes(it.id))return;
+
+ data.avatar[it.type]=it.value;
  save();
+
  if(window.buildCharacter)window.buildCharacter();
+
  renderShop();
  syncControls();
  notify('Personajga kiydirildi!');
@@ -642,5 +822,6 @@ function equipItem(it){
 updateStats();
 fetchAnime();
 </script>
+
 </body>
 </html>
