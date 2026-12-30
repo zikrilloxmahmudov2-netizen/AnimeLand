@@ -3,162 +3,198 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AnimeLand</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100d1c;color:white;font-family:Arial,sans-serif}
-header{padding:18px;background:#1b1530;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:bold;color:#b78aff}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-button{border:0;border-radius:10px;padding:10px 14px;background:#7546c8;color:white;font-weight:bold;cursor:pointer}
-button:hover{background:#9568e8}
-button:disabled{opacity:.5;cursor:not-allowed}
-main{max-width:1100px;margin:auto;padding:18px}
+body{margin:0;background:#100d1c;color:white;font-family:Arial}
+header{background:#1b1530;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:25px;color:#c49aff;font-weight:bold}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#7546c8;color:white;border:0;border-radius:10px;padding:10px 13px;font-weight:bold;cursor:pointer}
+button:hover{background:#966ce0}
+button:disabled{opacity:.5}
+main{max-width:1100px;margin:auto;padding:15px}
 section{display:none}
 section.active{display:block}
-h2{color:#c7a5ff}
-input,select{padding:12px;border:1px solid #59447c;border-radius:10px;background:#211a33;color:white;width:100%;margin:7px 0}
+h2{color:#c9a5ff}
+.panel{background:#211a33;padding:15px;border-radius:15px;margin:15px 0}
+input,select{width:100%;padding:12px;background:#211a33;color:white;border:1px solid #59447c;border-radius:9px;margin:6px 0}
 .search{display:flex;gap:8px}
 .search button{white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;margin-top:18px}
-.card{background:#211a33;border-radius:13px;overflow:hidden;cursor:pointer}
-.card img{width:100%;height:210px;object-fit:cover;background:#302342}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px;margin-top:18px}
+.card{background:#211a33;border-radius:12px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:210px;object-fit:cover}
 .card-info{padding:10px}
-.card h3{font-size:14px;margin:5px 0}
+.card h3{font-size:14px}
 .muted{color:#b8abc9;font-size:13px}
-.panel{background:#211a33;border-radius:15px;padding:16px;margin:15px 0}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-.coin{color:#ffd45b;font-weight:bold}
-.avatar-area{display:flex;justify-content:center;align-items:center;min-height:340px;background:radial-gradient(circle,#49316b,#171124);border-radius:18px;margin:12px 0;overflow:hidden}
-.avatar-area svg{width:min(100%,310px);height:330px}
-.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px}
+.coin{color:#ffda64;font-weight:bold}
+#scene{height:470px;width:100%;background:radial-gradient(circle,#51406f,#100d1c);border-radius:16px;overflow:hidden;position:relative;touch-action:none}
+#scene canvas{display:block;width:100%;height:100%}
+.scene-note{text-align:center;color:#c6b4db;font-size:12px;margin:8px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .shop-item{background:#302443;padding:12px;border-radius:12px;text-align:center}
 .shop-item .emoji{font-size:32px;margin:8px}
 .shop-item button{width:100%;margin-top:8px}
-.small{font-size:12px;color:#c0b2d4}
-.episode{display:inline-block;margin:5px;padding:9px;background:#302443;border-radius:8px}
+.episode{display:inline-block;background:#302443;padding:8px;border-radius:8px;margin:5px}
 .episode.done{background:#27664c}
-#detail img{width:130px;border-radius:12px}
-#message{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#34264e;padding:12px 18px;border-radius:12px;display:none;z-index:10}
-footer{text-align:center;color:#8e819f;padding:25px}
+#detail img{width:130px;border-radius:10px}
+#message{display:none;position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#45315f;padding:13px;border-radius:12px;z-index:20}
+footer{text-align:center;padding:25px;color:#8e819f}
+@media(max-width:500px){#scene{height:400px}.controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">✦ AnimeLand</div>
-  <nav>
-    <button onclick="showPage('home')">Bosh sahifa</button>
-    <button onclick="showPage('favorites')">♡ Sevimlilar</button>
-    <button onclick="showPage('character')">Qahramonim</button>
-    <button onclick="showPage('shop')">🛍 Do‘kon</button>
-    <button onclick="showPage('profile')">Profil</button>
-  </nav>
+ <div class="logo">✦ AnimeLand</div>
+ <nav>
+  <button onclick="showPage('home')">Bosh sahifa</button>
+  <button onclick="showPage('favorites')">♡ Sevimlilar</button>
+  <button onclick="showPage('character')">⚔️ Qahramon</button>
+  <button onclick="showPage('shop')">🛍 Do‘kon</button>
+  <button onclick="showPage('profile')">Profil</button>
+ </nav>
 </header>
 
 <main>
+
 <section id="home" class="active">
-  <h2>Anime olamiga xush kelibsiz!</h2>
-  <p class="muted">Sevimli animelaringizni toping va tomosha qilgan qismlaringiz uchun coin yig‘ing.</p>
-  <div class="search">
-    <input id="searchInput" placeholder="Anime nomini yozing..." onkeydown="if(event.key==='Enter')searchAnime()">
-    <button onclick="searchAnime()">Qidirish</button>
-  </div>
-  <div id="catalog" class="grid"></div>
-  <div style="text-align:center;margin:20px">
-    <button onclick="loadMore()">Yana animelar</button>
-  </div>
+ <h2>Anime olamiga xush kelibsiz!</h2>
+ <p class="muted">Anime qidiring, sevimlilarga qo‘shing va coin yig‘ing.</p>
+ <div class="search">
+  <input id="searchInput" placeholder="Anime nomini yozing..." onkeydown="if(event.key==='Enter')searchAnime()">
+  <button onclick="searchAnime()">Qidirish</button>
+ </div>
+ <div id="catalog" class="grid"></div>
+ <div style="text-align:center;margin:20px">
+  <button onclick="loadMore()">Yana animelar</button>
+ </div>
 </section>
 
 <section id="favorites">
-  <h2>♡ Sevimli animelarim</h2>
-  <div id="favoriteList" class="grid"></div>
+ <h2>♡ Sevimli animelarim</h2>
+ <div id="favoriteList" class="grid"></div>
 </section>
 
 <section id="detail">
-  <button onclick="showPage('home')">← Orqaga</button>
-  <div id="detailContent" class="panel"></div>
+ <button onclick="showPage('home')">← Orqaga</button>
+ <div id="detailContent" class="panel"></div>
 </section>
 
 <section id="character">
-  <h2>✦ Mening anime qahramonim</h2>
-  <div class="panel">
-    <div class="row">
-      <div>
-        <b>Qahramon ko‘rinishi</b>
-        <div class="avatar-area" id="avatar"></div>
-        <p class="muted">Qahramoningizni o‘zingizga moslab yarating.</p>
-      </div>
-      <div>
-        <label>Soch rangi</label>
-        <select id="hair" onchange="changeAvatar('hair',this.value)">
-          <option value="#17131f">Qora</option>
-          <option value="#704326">Jigarrang</option>
-          <option value="#e5bd55">Sariq</option>
-          <option value="#8b8b9e">Kumush</option>
-          <option value="#8b3eae">Binafsha</option>
-          <option value="#b83d55">Qizil</option>
-        </select>
-        <label>Ko‘z rangi</label>
-        <select id="eyes" onchange="changeAvatar('eyes',this.value)">
-          <option value="#55a8e8">Ko‘k</option>
-          <option value="#48b879">Yashil</option>
-          <option value="#8b5a37">Jigarrang</option>
-          <option value="#a77be8">Binafsha</option>
-          <option value="#24202b">Qora</option>
-        </select>
-        <label>Soch uslubi</label>
-        <select id="hairStyle" onchange="changeAvatar('hairStyle',this.value)">
-          <option value="messy">Tartibsiz</option>
-          <option value="short">Qisqa</option>
-          <option value="long">Uzun</option>
-        </select>
-        <label>Ko‘zoynak</label>
-        <select id="glasses" onchange="changeAvatar('glasses',this.value)">
-          <option value="yes">Bor</option>
-          <option value="no">Yo‘q</option>
-        </select>
-        <label>Kiyim</label>
-        <select id="outfit" onchange="changeAvatar('outfit',this.value)">
-          <option value="#28243c">Qora</option>
-          <option value="#4169a8">Ko‘k</option>
-          <option value="#8c3e62">Qizil</option>
-          <option value="#4a865c">Yashil</option>
-          <option value="#a477ce">Binafsha</option>
-        </select>
-      </div>
-    </div>
+ <h2>⚔️ Mening 3D jangchim</h2>
+ <div class="panel">
+  <div id="scene"></div>
+  <div class="scene-note">Barmog‘ingiz bilan personajni aylantiring. Ikki barmoq bilan kattalashtiring.</div>
+  <div class="row">
+   <button onclick="rotateCharacter(-0.5)">↶ Chapga</button>
+   <button onclick="rotateCharacter(0.5)">↷ O‘ngga</button>
+   <button onclick="resetCamera()">⟲ Qaytarish</button>
   </div>
+ </div>
+
+ <div class="panel">
+  <h3>Personajni kiyintirish</h3>
+  <div class="controls">
+   <div><label>Soch rangi</label>
+    <select id="hair" onchange="changeLook('hair',this.value)">
+     <option value="#c8cbd6">Kumush</option>
+     <option value="#17131f">Qora</option>
+     <option value="#704326">Jigarrang</option>
+     <option value="#e5bd55">Sariq</option>
+     <option value="#8b3eae">Binafsha</option>
+     <option value="#b83d55">Qizil</option>
+    </select>
+   </div>
+   <div><label>Ko‘z rangi</label>
+    <select id="eyes" onchange="changeLook('eyes',this.value)">
+     <option value="#55a8e8">Muzdek ko‘k</option>
+     <option value="#48b879">Yashil</option>
+     <option value="#a77be8">Binafsha</option>
+     <option value="#d9a52f">Oltinrang</option>
+     <option value="#24202b">Qora</option>
+    </select>
+   </div>
+   <div><label>Ustki kiyim</label>
+    <select id="outfit" onchange="changeLook('outfit',this.value)">
+     <option value="#e6e7ee">Oq-kumush</option>
+     <option value="#22212c">Qora</option>
+     <option value="#4169a8">Ko‘k</option>
+     <option value="#8c3e62">Qizil</option>
+     <option value="#4a865c">Yashil</option>
+     <option value="#a477ce">Binafsha</option>
+    </select>
+   </div>
+   <div><label>Shim</label>
+    <select id="pants" onchange="changeLook('pants',this.value)">
+     <option value="#24232d">Qora</option>
+     <option value="#e5e5e8">Oq</option>
+     <option value="#4169a8">Ko‘k</option>
+     <option value="#55436d">Binafsha</option>
+    </select>
+   </div>
+   <div><label>Oyoq kiyim</label>
+    <select id="shoes" onchange="changeLook('shoes',this.value)">
+     <option value="#17151d">Qora</option>
+     <option value="#e9e9ed">Oq</option>
+     <option value="#4568a1">Ko‘k</option>
+     <option value="#8c3e62">Qizil</option>
+    </select>
+   </div>
+   <div><label>Soch uslubi</label>
+    <select id="hairStyle" onchange="changeLook('hairStyle',this.value)">
+     <option value="messy">Tartibsiz</option>
+     <option value="short">Qisqa</option>
+     <option value="long">Uzun</option>
+    </select>
+   </div>
+   <div><label>Ko‘zoynak</label>
+    <select id="glasses" onchange="changeLook('glasses',this.value)">
+     <option value="no">Yo‘q</option>
+     <option value="yes">Bor</option>
+    </select>
+   </div>
+   <div><label>Sharf</label>
+    <select id="scarf" onchange="changeLook('scarf',this.value)">
+     <option value="#17151d">Qora</option>
+     <option value="#e9e9ed">Oq</option>
+     <option value="#4169a8">Ko‘k</option>
+     <option value="#8c3e62">Qizil</option>
+     <option value="none">Yo‘q</option>
+    </select>
+   </div>
+  </div>
+ </div>
 </section>
 
 <section id="shop">
-  <h2>🛍 Qahramon do‘koni</h2>
-  <div class="panel">
-    <h3>💰 Coinlaringiz: <span class="coin" id="shopCoins">0</span></h3>
-    <p class="muted">Coin yig‘ing va qahramoningiz uchun yangi buyumlar sotib oling.</p>
-  </div>
-  <div id="shopItems" class="shop-grid"></div>
+ <h2>🛍 Jangchi do‘koni</h2>
+ <div class="panel">
+  <h3>💰 Coin: <span class="coin" id="shopCoins">0</span></h3>
+  <p class="muted">Buyumlarni sotib oling, keyin personajingizga kiydiring.</p>
+ </div>
+ <div id="shopItems" class="shop-grid"></div>
 </section>
 
 <section id="profile">
-  <h2>👤 Mening profilim</h2>
-  <div class="panel">
-    <label>Ismingiz</label>
-    <input id="userName" placeholder="Ismingizni kiriting" onchange="saveName(this.value)">
-    <h3>💰 Coin: <span class="coin" id="profileCoins">0</span></h3>
-    <h3>⭐ Daraja: <span id="level">1</span></h3>
-    <p>Ko‘rilgan qismlar: <b id="watchedCount">0</b></p>
-    <p>Sevimli animelar: <b id="favCount">0</b></p>
-  </div>
-  <div class="panel">
-    <h3>Coin qanday yig‘iladi?</h3>
-    <p>Har bir yangi ko‘rilgan qism uchun +10 coin beriladi.</p>
-    <p class="muted">Qismni ko‘rganingizdan keyin uning yonidagi tugmani bosing. Coin faqat bir marta beriladi.</p>
-  </div>
+ <h2>👤 Profilim</h2>
+ <div class="panel">
+  <label>Ismingiz</label>
+  <input id="userName" placeholder="Ismingiz" onchange="saveName(this.value)">
+  <h3>💰 Coin: <span class="coin" id="profileCoins">0</span></h3>
+  <h3>⭐ Daraja: <span id="level">1</span></h3>
+  <p>Ko‘rilgan qismlar: <b id="watchedCount">0</b></p>
+  <p>Sevimli animelar: <b id="favCount">0</b></p>
+ </div>
+ <div class="panel">
+  <h3>Coin yig‘ish</h3>
+  <p>Har bir yangi ko‘rilgan qism uchun 10 coin beriladi.</p>
+ </div>
 </section>
-</main>
 
+</main>
 <footer>AnimeLand © 2026</footer>
 <div id="message"></div>
 
@@ -167,13 +203,15 @@ const KEY='animeland_complete_v1';
 
 function freshData(){
  return {
-  name:'',
-  coins:0,
-  watched:[],
-  favorites:[],
-  avatar:{hair:'#17131f',eyes:'#55a8e8',hairStyle:'messy',glasses:'yes',outfit:'#28243c'},
+  name:'',coins:0,watched:[],favorites:[],
+  avatar:{
+   hair:'#c8cbd6',eyes:'#55a8e8',
+   outfit:'#e6e7ee',pants:'#24232d',
+   shoes:'#17151d',hairStyle:'messy',
+   glasses:'no',scarf:'#17151d'
+  },
   owned:['default'],
-  equipped:{outfit:'default',glasses:'default',hat:'default',background:'default'}
+  equipped:[]
  };
 }
 
@@ -184,26 +222,10 @@ try{
 
 data={...freshData(),...data};
 data.avatar={...freshData().avatar,...(data.avatar||{})};
-data.equipped={...freshData().equipped,...(data.equipped||{})};
-data.owned=data.owned||['default'];
 data.watched=data.watched||[];
 data.favorites=data.favorites||[];
-
-// Eski versiyadagi ballarni coin sifatida saqlashga urinish.
-if(!localStorage.getItem(KEY)){
- try{
-  for(const k of ['animelandData','animeLandData','animeLand']){
-   const old=JSON.parse(localStorage.getItem(k)||'null');
-   if(old){
-    data.coins=Math.max(data.coins||0,old.coins||old.points||0);
-    data.watched=old.watched||data.watched;
-    data.favorites=old.favorites||data.favorites;
-    data.name=old.name||data.name;
-    break;
-   }
-  }
- }catch(e){}
-}
+data.owned=data.owned||['default'];
+data.equipped=data.equipped||[];
 
 function save(){
  localStorage.setItem(KEY,JSON.stringify(data));
@@ -215,10 +237,10 @@ function notify(msg){
  setTimeout(()=>el.style.display='none',2200);
 }
 function showPage(id){
- document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+ document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));
  document.getElementById(id).classList.add('active');
  if(id==='favorites')renderFavorites();
- if(id==='character')renderAvatar();
+ if(id==='character'){syncControls();init3D();}
  if(id==='shop')renderShop();
  updateStats();
  window.scrollTo(0,0);
@@ -232,173 +254,371 @@ function updateStats(){
  document.getElementById('userName').value=data.name||'';
 }
 function saveName(v){data.name=v.trim();save()}
-function changeAvatar(key,value){
- data.avatar[key]=value;save();renderAvatar();
+function syncControls(){
+ Object.keys(data.avatar).forEach(k=>{
+  const el=document.getElementById(k);
+  if(el)el.value=data.avatar[k];
+ });
 }
-function renderAvatar(){
- const a=data.avatar;
- const long=a.hairStyle==='long';
- const short=a.hairStyle==='short';
- const hairBack=long
- ? '<path d="M68 110 Q48 170 70 240 L100 240 L105 125 M232 110 Q255 170 230 240 L200 240 L195 125" fill="'+a.hair+'"/>'
- : '<path d="M75 90 Q75 20 150 25 Q230 20 225 100 L215 155 L85 155Z" fill="'+a.hair+'"/>';
- const fringe=short
- ? '<path d="M78 83 Q110 20 150 55 Q190 15 220 85 L195 105 L175 80 L150 105 L125 78 L100 105Z" fill="'+a.hair+'"/>'
- : '<path d="M75 83 Q95 38 120 55 Q145 20 165 57 Q190 25 220 82 L198 115 L180 85 L160 116 L140 82 L115 120 L98 88Z" fill="'+a.hair+'"/>';
- const glasses=a.glasses==='yes'
- ? '<g fill="none" stroke="#17131f" stroke-width="5"><rect x="91" y="112" width="48" height="32" rx="10"/><rect x="161" y="112" width="48" height="32" rx="10"/><path d="M139 124 L161 124 M91 122 L78 118 M209 122 L222 118"/></g>'
- : '';
- document.getElementById('avatar').innerHTML=`
- <svg viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg">
- <ellipse cx="150" cy="306" rx="95" ry="13" fill="#100b1a" opacity=".5"/>
- <path d="M95 240 Q150 205 205 240 L240 315 L60 315Z" fill="${a.outfit}"/>
- <path d="M130 205 L130 250 L170 250 L170 205" fill="#d99a78"/>
- ${hairBack}
- <ellipse cx="150" cy="135" rx="69" ry="88" fill="#f0bd9e"/>
- <path d="M82 135 Q70 70 112 52 Q155 25 200 58 Q230 80 218 140 L205 90 Q180 72 160 80 Q120 58 94 105Z" fill="${a.hair}"/>
- <ellipse cx="105" cy="145" rx="8" ry="13" fill="#e9a98e"/>
- <ellipse cx="195" cy="145" rx="8" ry="13" fill="#e9a98e"/>
- <ellipse cx="122" cy="130" rx="13" ry="17" fill="white"/>
- <ellipse cx="178" cy="130" rx="13" ry="17" fill="white"/>
- <ellipse cx="123" cy="132" rx="7" ry="11" fill="${a.eyes}"/>
- <ellipse cx="177" cy="132" rx="7" ry="11" fill="${a.eyes}"/>
- <circle cx="125" cy="128" r="3" fill="white"/>
- <circle cx="179" cy="128" r="3" fill="white"/>
- <path d="M147 145 L143 159 L151 160" stroke="#bd806b" stroke-width="2" fill="none"/>
- <path d="M137 178 Q150 187 164 177" stroke="#9b4f58" stroke-width="3" fill="none" stroke-linecap="round"/>
- ${glasses}
- ${fringe}
- <path d="M85 240 Q150 220 215 240 L240 315 L60 315Z" fill="${a.outfit}"/>
- <path d="M125 244 L150 270 L175 244" fill="none" stroke="#c5b2df" stroke-width="4"/>
- <path d="M150 270 L150 315" stroke="#c5b2df" stroke-width="2" opacity=".5"/>
- </svg>`;
- document.getElementById('hair').value=a.hair;
- document.getElementById('eyes').value=a.eyes;
- document.getElementById('hairStyle').value=a.hairStyle;
- document.getElementById('glasses').value=a.glasses;
- document.getElementById('outfit').value=a.outfit;
+function changeLook(k,v){
+ data.avatar[k]=v;save();buildCharacter();
+}
+function rotateCharacter(v){
+ if(window.characterGroup)window.characterGroup.rotation.y+=v;
+}
+function resetCamera(){
+ if(window.camera&&window.controls){
+  camera.position.set(0,2.3,7);
+  controls.target.set(0,1.6,0);
+  controls.update();
+ }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+let scene,camera,renderer,controls,character;
+let ready=false;
+let animationFrame;
+
+window.characterGroup=null;
+window.camera=null;
+window.controls=null;
+
+const mat=(color,roughness=.7)=>new THREE.MeshStandardMaterial({color,roughness});
+function sphere(parent,x,y,z,sx,sy,sz,color){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,20),mat(color));
+ m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;
+}
+function box(parent,x,y,z,sx,sy,sz,color,rx=0,ry=0,rz=0){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));
+ m.position.set(x,y,z);m.rotation.set(rx,ry,rz);parent.add(m);return m;
+}
+function cylinder(parent,x,y,z,rt,rb,h,color){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,12),mat(color));
+ m.position.set(x,y,z);parent.add(m);return m;
+}
+function cone(parent,x,y,z,r,h,color,rx=0,rz=0){
+ const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,7),mat(color));
+ m.position.set(x,y,z);m.rotation.x=rx;m.rotation.z=rz;parent.add(m);return m;
+}
+function line(parent,a,b,r,color){
+ const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b);
+ const direction=new THREE.Vector3().subVectors(end,start);
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,direction.length(),10),mat(color));
+ m.position.copy(start).add(end).multiplyScalar(.5);
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());
+ parent.add(m);
 }
 
-// Anime katalogi
-let page=1;
-let currentSearch='';
-let animeList=[];
+function init3D(){
+ const host=document.getElementById('scene');
+ if(!host)return;
+ if(!renderer){
+  scene=new THREE.Scene();
+  scene.background=new THREE.Color('#27213a');
+  scene.fog=new THREE.Fog('#27213a',10,24);
+
+  camera=new THREE.PerspectiveCamera(35,1,.1,100);
+  camera.position.set(0,2.3,7);
+  window.camera=camera;
+
+  renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+
+  controls=new OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;
+  controls.target.set(0,1.6,0);
+  controls.minDistance=3.8;
+  controls.maxDistance=10;
+  controls.maxPolarAngle=Math.PI*.85;
+  window.controls=controls;
+
+  scene.add(new THREE.HemisphereLight(0xdde8ff,0x493454,2));
+  const light=new THREE.DirectionalLight(0xffffff,3);
+  light.position.set(4,7,5);
+  light.castShadow=true;
+  scene.add(light);
+
+  const floor=new THREE.Mesh(
+   new THREE.CircleGeometry(8,64),
+   mat('#d5d9e7')
+  );
+  floor.rotation.x=-Math.PI/2;
+  floor.position.y=-.06;
+  floor.receiveShadow=true;
+  scene.add(floor);
+
+  for(let i=0;i<20;i++){
+   const x=(Math.random()-.5)*15;
+   const z=-2-Math.random()*9;
+   const mountain=new THREE.Mesh(
+    new THREE.ConeGeometry(1+Math.random()*1.4,2+Math.random()*3,5),
+    mat('#a7b5d2')
+   );
+   mountain.position.set(x,1,z);
+   scene.add(mountain);
+  }
+
+  window.addEventListener('resize',resize3D);
+  resize3D();
+  animate();
+ }
+ buildCharacter();
+}
+function resize3D(){
+ const host=document.getElementById('scene');
+ if(!renderer||!host)return;
+ const w=host.clientWidth,h=host.clientHeight;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h,false);
+}
+function animate(){
+ animationFrame=requestAnimationFrame(animate);
+ if(controls)controls.update();
+ if(renderer&&scene&&camera)renderer.render(scene,camera);
+}
+
+window.buildCharacter=buildCharacter;
+
+function buildCharacter(){
+ if(!scene)return;
+ if(character)scene.remove(character);
+
+ const a=window.getAvatar();
+ character=new THREE.Group();
+ scene.add(character);
+ window.characterGroup=character;
+
+ const skin='#efbd9e';
+ const hair=a.hair;
+ const coat=a.outfit;
+ const pants=a.pants;
+ const shoes=a.shoes;
+ const scarf=a.scarf;
+
+ // Oyoqlar
+ box(character,-.25,.72,0,.32,.95,.37,pants,-.04,0,.03);
+ box(character,.25,.72,0,.32,.95,.37,pants,.04,0,-.03);
+
+ // Tizza va etik detali
+ box(character,-.25,.32,.04,.34,.12,.39,coat);
+ box(character,.25,.32,.04,.34,.12,.39,coat);
+
+ // Krossovkalar
+ box(character,-.25,.12,.12,.45,.23,.65,shoes);
+ box(character,.25,.12,.12,.45,.23,.65,shoes);
+ box(character,-.25,.025,.13,.46,.055,.67,'#d6d4dc');
+ box(character,.25,.025,.13,.46,.055,.67,'#d6d4dc');
+
+ // Bel
+ cylinder(character,0,1.23,0,.36,.4,.3,pants);
+
+ // Tana va palto
+ box(character,0,1.75,0,1.05,1.15,.48,coat);
+ box(character,-.28,1.7,.255,.43,1.12,.04,'#f5f4f8');
+ box(character,.28,1.7,.255,.43,1.12,.04,'#f5f4f8');
+
+ // Palto etaklari
+ box(character,-.31,1.05,0,.42,.62,.45,coat,0,0,.04);
+ box(character,.31,1.05,0,.42,.62,.45,coat,0,0,-.04);
+
+ // Qo‘llar
+ line(character,[-.65,2.15,0],[-.88,1.42,0],.16,coat);
+ line(character,[.65,2.15,0],[.88,1.42,0],.16,coat);
+ sphere(character,-.88,1.38,0,.13,.14,.13,skin);
+ sphere(character,.88,1.38,0,.13,.14,.13,skin);
+
+ // Yelka
+ sphere(character,-.58,2.17,0,.28,.25,.3,coat);
+ sphere(character,.58,2.17,0,.28,.25,.3,coat);
+
+ // Bo‘yin
+ cylinder(character,0,2.45,0,.15,.16,.32,skin);
+
+ // Bosh
+ sphere(character,0,2.95,0,.48,.58,.42,skin);
+
+ // Quloqlar
+ sphere(character,-.46,2.93,0,.10,.17,.10,skin);
+ sphere(character,.46,2.93,0,.10,.17,.10,skin);
+
+ // Soch orqa qismi
+ sphere(character,0,3.25,-.12,.51,.43,.45,hair);
+ if(a.hairStyle==='long'){
+  box(character,-.43,2.75,-.08,.17,.9,.23,hair);
+  box(character,.43,2.75,-.08,.17,.9,.23,hair);
+ }
+ if(a.hairStyle==='messy'){
+  for(let i=0;i<9;i++){
+   const angle=i/9*Math.PI*2;
+   cone(character,Math.cos(angle)*.3,3.53,Math.sin(angle)*.25-.05,.16,.42,hair,.15,Math.cos(angle)*.5);
+  }
+ }else{
+  for(let i=0;i<5;i++){
+   cone(character,-.32+i*.16,3.52,.05,.15,.35,hair,.12,(i-2)*.12);
+  }
+ }
+
+ // Yuz va ko‘zlar
+ sphere(character,-.19,3.02,.375,.105,.13,.055,a.eyes);
+ sphere(character,.19,3.02,.375,.105,.13,.055,a.eyes);
+ sphere(character,-.19,3.04,.42,.035,.05,.025,'#ffffff');
+ sphere(character,.19,3.04,.42,.035,.05,.025,'#ffffff');
+
+ // Qoshlar
+ line(character,[-.31,3.22,.38],[-.08,3.20,.39],.025,hair);
+ line(character,[.08,3.20,.39],[.31,3.22,.38],.025,hair);
+
+ // Burun va tabassum
+ sphere(character,0,2.89,.43,.035,.045,.035,'#c98e7a');
+ line(character,[-.1,2.78,.42],[0,2.75,.44],.012,'#984e55');
+ line(character,[0,2.75,.44],[.1,2.78,.42],.012,'#984e55');
+
+ // Ko‘zoynak
+ if(a.glasses==='yes'){
+  const black='#17131f';
+  box(character,-.19,3.02,.46,.27,.19,.035,black);
+  box(character,.19,3.02,.46,.27,.19,.035,black);
+  line(character,[-.05,3.02,.48],[.05,3.02,.48],.018,black);
+ }
+
+ // Sharf
+ if(scarf!=='none'){
+  cylinder(character,0,2.47,0,.28,.28,.18,scarf);
+  box(character,.2,2.27,.25,.16,.48,.12,scarf,.12,0,-.1);
+ }
+
+ // Qilichlar orqa tomonda
+ for(const side of [-1,1]){
+  line(character,[side*.35,1.5,-.28],[side*.75,2.45,-.28],.045,'#a9b8d8');
+  line(character,[side*.32,1.45,-.28],[side*.4,1.25,-.28],.055,'#5b3e35');
+  line(character,[side*.35,1.5,-.28],[side*.12,1.7,-.28],.035,'#d6c7a0');
+ }
+
+ // Oq yaltirash detallari
+ for(const side of [-1,1]){
+  box(character,side*.3,1.65,.28,.035,.65,.025,'#b5bfd5');
+ }
+ character.position.y=0;
+}
+</script>
+
+<script>
+window.getAvatar=()=>data.avatar;
+
+let page=1,currentSearch='';
 
 async function fetchAnime(){
- const query=currentSearch
- ? `query ($page:Int,$search:String){Page(page:$page,perPage:20){media(search:$search,type:ANIME,sort:POPULARITY_DESC){id title{romaji english} coverImage{large} episodes description genres}}}`
- : `query ($page:Int){Page(page:$page,perPage:20){media(type:ANIME,sort:POPULARITY_DESC){id title{romaji english} coverImage{large} episodes description genres}}}`;
- const variables=currentSearch?{page,search:currentSearch}:{page};
- document.getElementById('catalog').innerHTML='<p>Yuklanmoqda...</p>';
+ const q=currentSearch
+ ?`query($page:Int,$search:String){Page(page:$page,perPage:20){media(search:$search,type:ANIME,sort:POPULARITY_DESC){id title{romaji english} coverImage{large} episodes description genres}}}`
+ :`query($page:Int){Page(page:$page,perPage:20){media(type:ANIME,sort:POPULARITY_DESC){id title{romaji english} coverImage{large} episodes description genres}}}`;
+ document.getElementById('catalog').innerHTML='Yuklanmoqda...';
  try{
   const r=await fetch('https://graphql.anilist.co',{
-   method:'POST',
-   headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({query,variables})
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({query:q,variables:currentSearch?{page,search:currentSearch}:{page}})
   });
   const j=await r.json();
-  animeList=j.data.Page.media;
-  renderCatalog(animeList);
+  renderCatalog(j.data.Page.media);
  }catch(e){
-  document.getElementById('catalog').innerHTML='<p>Internet aloqasini tekshiring va qayta urinib ko‘ring.</p>';
+  document.getElementById('catalog').textContent='Internetni tekshiring.';
  }
 }
 function renderCatalog(list){
- const box=document.getElementById('catalog');
- box.innerHTML='';
+ const box=document.getElementById('catalog');box.innerHTML='';
  list.forEach(a=>{
-  const card=document.createElement('div');
-  card.className='card';
-  card.innerHTML=`<img src="${a.coverImage.large}" alt=""><div class="card-info"><h3>${a.title.english||a.title.romaji}</h3><div class="muted">${a.episodes||'?'} qism</div></div>`;
-  card.onclick=()=>openAnime(a.id);
-  box.appendChild(card);
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<img src="${a.coverImage.large}"><div class="card-info"><h3>${a.title.english||a.title.romaji}</h3><p class="muted">${a.episodes||'?'} qism</p></div>`;
+  c.onclick=()=>openAnime(a.id);box.appendChild(c);
  });
 }
 function searchAnime(){
- currentSearch=document.getElementById('searchInput').value.trim();
- page=1;fetchAnime();
+ currentSearch=document.getElementById('searchInput').value.trim();page=1;fetchAnime();
 }
-function loadMore(){page++;fetchAnime();}
+function loadMore(){page++;fetchAnime()}
 
 async function openAnime(id){
  showPage('detail');
- document.getElementById('detailContent').innerHTML='Yuklanmoqda...';
+ const box=document.getElementById('detailContent');
+ box.innerHTML='Yuklanmoqda...';
  try{
   const q=`query($id:Int){Media(id:$id,type:ANIME){id title{romaji english} coverImage{large} episodes description genres}}`;
   const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:{id}})});
   const a=(await r.json()).data.Media;
   const title=a.title.english||a.title.romaji;
-  const isFav=data.favorites.includes(a.id);
-  let html=`<div class="row"><div><img src="${a.coverImage.large}"></div><div><h2>${title}</h2><p>${a.episodes||'?'} qism</p><p class="muted">${(a.genres||[]).join(', ')}</p><button onclick="toggleFavorite(${a.id})">${isFav?'♡ Sevimlidan olib tashlash':'♡ Sevimlilarga qo‘shish'}</button></div></div>
-  <h3>Anime haqida</h3><p>${(a.description||'Ma’lumot mavjud emas.').replace(/<[^>]*>/g,'')}</p><h3>Qismlar</h3><p class="muted">Bu yerda qismlarni ko‘rilgan deb belgilashingiz mumkin. Bu tugmalar video emas.</p><div>`;
-  const count=Math.min(a.episodes||12,100);
-  for(let i=1;i<=count;i++){
-   const key=a.id+'-'+i;
-   const done=data.watched.includes(key);
-   html+=`<span class="episode ${done?'done':''}"> ${i}-qism <br><button ${done?'disabled':''} onclick="watchEpisode('${key}')">${done?'✓ Ko‘rilgan':'+10 coin'}</button></span>`;
+  let html=`<div style="display:flex;gap:15px;flex-wrap:wrap"><img src="${a.coverImage.large}"><div><h2>${title}</h2><p>${a.episodes||'?'} qism</p><p>${(a.genres||[]).join(', ')}</p><button onclick="toggleFavorite(${a.id})">${data.favorites.includes(a.id)?'♡ Olib tashlash':'♡ Sevimlilarga'}</button></div></div>
+  <h3>Anime haqida</h3><p>${(a.description||'Ma’lumot yo‘q').replace(/<[^>]*>/g,'')}</p><h3>Qismlar</h3><p class="muted">Ko‘rilgan qismlarni belgilang. Bu tugmalar video emas.</p>`;
+  for(let i=1;i<=Math.min(a.episodes||12,100);i++){
+   const k=a.id+'-'+i,done=data.watched.includes(k);
+   html+=`<span class="episode ${done?'done':''}">${i}-qism<br><button ${done?'disabled':''} onclick="watchEpisode('${k}')">${done?'✓ Ko‘rilgan':'+10 coin'}</button></span>`;
   }
-  html+='</div>';
-  document.getElementById('detailContent').innerHTML=html;
- }catch(e){document.getElementById('detailContent').textContent='Ma’lumotni yuklab bo‘lmadi.'}
+  box.innerHTML=html;
+ }catch(e){box.textContent='Anime ma’lumotlarini yuklab bo‘lmadi.'}
 }
-function watchEpisode(key){
- if(data.watched.includes(key))return;
- data.watched.push(key);data.coins+=10;save();
- notify('+10 coin qo‘shildi! 💰');
- const id=Number(key.split('-')[0]);
- openAnime(id);
+function watchEpisode(k){
+ if(data.watched.includes(k))return;
+ data.watched.push(k);data.coins+=10;save();
+ notify('+10 coin! 💰');openAnime(Number(k.split('-')[0]));
 }
 function toggleFavorite(id){
- if(data.favorites.includes(id)){
-  data.favorites=data.favorites.filter(x=>x!==id);
-  notify('Sevimlilardan olib tashlandi');
- }else{
-  data.favorites.push(id);
-  notify('Sevimlilarga qo‘shildi!');
- }
+ if(data.favorites.includes(id))data.favorites=data.favorites.filter(x=>x!==id);
+ else data.favorites.push(id);
  save();openAnime(id);
 }
 async function renderFavorites(){
  const box=document.getElementById('favoriteList');
+ if(!data.favorites.length){box.innerHTML='Sevimlilar hali yo‘q.';return}
  box.innerHTML='Yuklanmoqda...';
- if(!data.favorites.length){box.innerHTML='<p>Hozircha sevimli anime yo‘q.</p>';return}
- const q=`query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME){id title{romaji english} coverImage{large} episodes}}}`;
  try{
+  const q=`query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME){id title{romaji english} coverImage{large}}}}`;
   const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:{ids:data.favorites}})});
-  const j=await r.json();
-  box.innerHTML='';
-  j.data.Page.media.forEach(a=>{
-   const c=document.createElement('div');c.className='card';
-   c.innerHTML=`<img src="${a.coverImage.large}"><div class="card-info"><h3>${a.title.english||a.title.romaji}</h3></div>`;
-   c.onclick=()=>openAnime(a.id);box.appendChild(c);
-  });
- }catch(e){box.innerHTML='Yuklashda xatolik.'}
+  const j=await r.json();renderCatalogFavorites(j.data.Page.media);
+ }catch(e){box.textContent='Yuklashda xatolik.'}
+}
+function renderCatalogFavorites(list){
+ const box=document.getElementById('favoriteList');box.innerHTML='';
+ list.forEach(a=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<img src="${a.coverImage.large}"><div class="card-info"><h3>${a.title.english||a.title.romaji}</h3></div>`;
+  c.onclick=()=>openAnime(a.id);box.appendChild(c);
+ });
 }
 
 // Do‘kon
 const items=[
- {id:'bluecoat',type:'outfit',name:'Ko‘k kiyim',emoji:'🧥',price:30,value:'#4169a8'},
- {id:'redcoat',type:'outfit',name:'Qizil kiyim',emoji:'🥋',price:30,value:'#8c3e62'},
- {id:'greencoat',type:'outfit',name:'Yashil kiyim',emoji:'🧥',price:30,value:'#4a865c'},
- {id:'purplecoat',type:'outfit',name:'Binafsha kiyim',emoji:'💜',price:40,value:'#a477ce'},
- {id:'goldhair',type:'hair',name:'Sariq soch',emoji:'💛',price:25,value:'#e5bd55'},
- {id:'purplehair',type:'hair',name:'Binafsha soch',emoji:'💜',price:35,value:'#8b3eae'},
- {id:'silverhair',type:'hair',name:'Kumush soch',emoji:'🤍',price:35,value:'#8b8b9e'},
- {id:'redhair',type:'hair',name:'Qizil soch',emoji:'❤️',price:35,value:'#b83d55'},
- {id:'noglasses',type:'glasses',name:'Ko‘zoynaksiz',emoji:'👀',price:15,value:'no'},
+ {id:'coatblack',type:'outfit',name:'Qora palto',emoji:'🧥',price:40,value:'#22212c'},
+ {id:'coatblue',type:'outfit',name:'Ko‘k palto',emoji:'🧥',price:40,value:'#4169a8'},
+ {id:'coatred',type:'outfit',name:'Qizil palto',emoji:'🥋',price:50,value:'#8c3e62'},
+ {id:'coatpurple',type:'outfit',name:'Binafsha palto',emoji:'💜',price:50,value:'#a477ce'},
+ {id:'pantswhite',type:'pants',name:'Oq shim',emoji:'👖',price:30,value:'#e5e5e8'},
+ {id:'pantsblue',type:'pants',name:'Ko‘k shim',emoji:'👖',price:30,value:'#4169a8'},
+ {id:'shoeswhite',type:'shoes',name:'Oq krossovka',emoji:'👟',price:25,value:'#e9e9ed'},
+ {id:'shoesblue',type:'shoes',name:'Ko‘k krossovka',emoji:'👟',price:25,value:'#4568a1'},
+ {id:'hairblack',type:'hair',name:'Qora soch',emoji:'🖤',price:30,value:'#17131f'},
+ {id:'hairgold',type:'hair',name:'Sariq soch',emoji:'💛',price:30,value:'#e5bd55'},
+ {id:'hairpurple',type:'hair',name:'Binafsha soch',emoji:'💜',price:35,value:'#8b3eae'},
+ {id:'hairred',type:'hair',name:'Qizil soch',emoji:'❤️',price:35,value:'#b83d55'},
  {id:'glasses',type:'glasses',name:'Ko‘zoynak',emoji:'🤓',price:20,value:'yes'},
- {id:'hat',type:'hat',name:'Qora kepka',emoji:'🧢',price:40,value:'hat'},
- {id:'night',type:'background',name:'Tun manzarasi',emoji:'🌙',price:50,value:'night'}
+ {id:'scarfblue',type:'scarf',name:'Ko‘k sharf',emoji:'🧣',price:25,value:'#4169a8'},
+ {id:'scarfred',type:'scarf',name:'Qizil sharf',emoji:'🧣',price:25,value:'#8c3e62'},
+ {id:'scarfwhite',type:'scarf',name:'Oq sharf',emoji:'🧣',price:25,value:'#e9e9ed'}
 ];
+
 function renderShop(){
  const box=document.getElementById('shopItems');box.innerHTML='';
  items.forEach(it=>{
   const owned=data.owned.includes(it.id);
   const c=document.createElement('div');c.className='shop-item';
-  c.innerHTML=`<div class="emoji">${it.emoji}</div><b>${it.name}</b><p class="coin">💰 ${it.price}</p><button>${owned?'Sotib olingan':'Sotib olish'}</button>`;
-  const btn=c.querySelector('button');
-  if(owned){btn.textContent='Kiyish';btn.onclick=()=>equipItem(it)}
-  else{btn.onclick=()=>buyItem(it)}
+  c.innerHTML=`<div class="emoji">${it.emoji}</div><b>${it.name}</b><p class="coin">💰 ${it.price}</p><button>${owned?'Kiyish':'Sotib olish'}</button>`;
+  c.querySelector('button').onclick=()=>owned?equipItem(it):buyItem(it);
   box.appendChild(c);
  });
 }
@@ -407,21 +627,19 @@ function buyItem(it){
  data.coins-=it.price;
  data.owned.push(it.id);
  equipItem(it);
- notify('Xarid qilindi! 🎉');
+ notify('Xarid qilindi!');
 }
 function equipItem(it){
- if(it.type==='outfit')data.avatar.outfit=it.value;
- if(it.type==='hair')data.avatar.hair=it.value;
- if(it.type==='glasses')data.avatar.glasses=it.value;
- if(it.type==='hat')data.equipped.hat=it.id;
- if(it.type==='background')data.equipped.background=it.id;
- data.equipped[it.type]=it.id;
- save();renderShop();renderAvatar();
- notify('Qahramonga jihozlandi!');
+ data.avatar[it.type]=it.value;
+ if(!data.owned.includes(it.id))return;
+ save();
+ if(window.buildCharacter)window.buildCharacter();
+ renderShop();
+ syncControls();
+ notify('Personajga kiydirildi!');
 }
 
 updateStats();
-renderAvatar();
 fetchAnime();
 </script>
 </body>
