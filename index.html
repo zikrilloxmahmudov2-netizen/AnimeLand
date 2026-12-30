@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AnimeLand</title>
-
 <style>
+* { box-sizing: border-box; }
 body {
   margin: 0;
   padding: 20px;
@@ -14,18 +14,22 @@ body {
   color: white;
   font-family: Arial, sans-serif;
 }
-h1 {
+header {
   text-align: center;
-  color: #a78bfa;
+  padding: 15px 0;
 }
+h1 { color: #a78bfa; font-size: 32px; }
+header p { color: #bbb; }
 input {
-  width: 90%;
-  padding: 13px;
-  border: none;
-  border-radius: 10px;
-  margin: 15px 0;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #444;
+  border-radius: 12px;
+  background: #22223a;
+  color: white;
+  font-size: 16px;
 }
-h2 { color: #c4b5fd; }
+h2 { color: #c4b5fd; margin-top: 30px; }
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -33,92 +37,122 @@ h2 { color: #c4b5fd; }
 }
 .anime {
   background: #22223a;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  padding-bottom: 12px;
 }
 .anime img {
   width: 100%;
   height: 190px;
   object-fit: cover;
 }
-.anime h3, .anime p {
-  margin: 9px;
-}
-.anime button {
-  margin: 0 9px;
-  padding: 8px 12px;
+.info { padding: 12px; }
+.info h3 { margin: 0 0 8px; }
+.info p { color: #bbb; font-size: 13px; }
+button {
   background: #8b5cf6;
   color: white;
   border: none;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#favorites p {
+  background: #22223a;
+  padding: 12px;
   border-radius: 8px;
 }
-@media(max-width: 350px) {
-  .grid { grid-template-columns: 1fr; }
+footer {
+  text-align: center;
+  color: #888;
+  margin-top: 35px;
 }
 </style>
 </head>
-
 <body>
 
+<header>
 <h1>🎌 AnimeLand</h1>
-<p style="text-align:center">Find your favorite anime!</p>
+<p>Your favorite anime world!</p>
+</header>
 
-<input id="search" placeholder="Search for anime...">
+<input id="search" placeholder="🔍 Search for anime...">
 
 <h2>🔥 Popular Anime</h2>
 <div class="grid" id="animeList">
 
 <div class="anime">
 <img src="https://cdn.myanimelist.net/images/anime/13/17405.jpg" alt="Naruto">
+<div class="info">
 <h3>Naruto</h3>
-<p>Adventure • 220 episodes</p>
+<p>Adventure • Action</p>
+<p>220 Episodes</p>
 <button onclick="favorite('Naruto')">❤️ Favorite</button>
+</div>
 </div>
 
 <div class="anime">
 <img src="https://cdn.myanimelist.net/images/anime/10/47347.jpg" alt="Attack on Titan">
+<div class="info">
 <h3>Attack on Titan</h3>
-<p>Action • 25 episodes (S1)</p>
+<p>Action • Fantasy</p>
+<p>25 Episodes (S1)</p>
 <button onclick="favorite('Attack on Titan')">❤️ Favorite</button>
+</div>
 </div>
 
 <div class="anime">
 <img src="https://cdn.myanimelist.net/images/anime/9/9453.jpg" alt="Death Note">
+<div class="info">
 <h3>Death Note</h3>
-<p>Mystery • 37 episodes</p>
+<p>Mystery • Psychological</p>
+<p>37 Episodes</p>
 <button onclick="favorite('Death Note')">❤️ Favorite</button>
+</div>
 </div>
 
 <div class="anime">
 <img src="https://cdn.myanimelist.net/images/anime/1223/96541.jpg" alt="One Punch Man">
+<div class="info">
 <h3>One Punch Man</h3>
-<p>Action • 12 episodes (S1)</p>
+<p>Action • Comedy</p>
+<p>12 Episodes (S1)</p>
 <button onclick="favorite('One Punch Man')">❤️ Favorite</button>
+</div>
 </div>
 
 </div>
 
 <h2>❤️ My Favorites</h2>
-<div id="favorites"></div>
+<div id="favorites">
+<p>No favorites yet.</p>
+</div>
+
+<footer>© 2026 AnimeLand</footer>
 
 <script>
+let saved = [];
+
 function favorite(name) {
+  if (saved.includes(name)) return;
+  saved.push(name);
   let box = document.getElementById("favorites");
-  if ([...box.children].some(x => x.innerText === name)) return;
-  let item = document.createElement("p");
-  item.innerText = name;
-  box.appendChild(item);
+  box.innerHTML = "";
+  saved.forEach(function(item) {
+    let p = document.createElement("p");
+    p.textContent = "❤️ " + item;
+    box.appendChild(p);
+  });
 }
 
 document.getElementById("search").addEventListener("input", function() {
   let value = this.value.toLowerCase();
   document.querySelectorAll(".anime").forEach(function(item) {
     item.style.display =
-      item.innerText.toLowerCase().includes(value) ? "block" : "none";
+      item.innerText.toLowerCase().includes(value) ? "" : "none";
   });
 });
 </script>
 
 </body>
 </html>
+
