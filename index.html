@@ -386,16 +386,6 @@ async function openAnime(id){
    <h3>Anime haqida</h3>
    <p>${(a.description||'Ma’lumot yo‘q').replace(/<[^>]*>/g,'')}</p>
    <h3>🎬 Qismlar</h3>`;
-${id===20 ? `
-<div class="panel">
- <h3>🍥 Naruto — Rasmiy tomosha</h3>
- <p class="muted">Naruto qismlarini rasmiy platformada tomosha qiling.</p>
- <a href="https://www.crunchyroll.com/series/GY9PJ5KWR/Naruto"
- target="_blank" rel="noopener noreferrer">
- <button>▶ Naruto'ni tomosha qilish</button>
- </a>
-</div>
-` : ''}`;
 
   const total=a.episodes||0;
 
