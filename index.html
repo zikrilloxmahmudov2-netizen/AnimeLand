@@ -3,287 +3,324 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AnimeLand</title>
 <style>
-body {
-  margin:0;
-  padding:16px;
-  background:#101020;
-  color:white;
-  font-family:Arial,sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#090812;--panel:#151323;--panel2:#201b32;
+ --purple:#9b65ff;--pink:#e56bce;--text:#f7f3ff;--muted:#aaa2bd;
 }
-h1 {color:#a78bfa;text-align:center}
-input {
-  width:100%;
-  padding:13px;
-  border:0;
-  border-radius:9px;
-  background:#252540;
-  color:white;
-  box-sizing:border-box;
-  margin:12px 0;
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#100e1b;border-bottom:1px solid #29233b;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:900;color:#fff;cursor:pointer}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:24px}
+nav button,.nav-btn{background:none;border:0;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer}
+nav button:hover{color:white}
+.profile-btn{background:linear-gradient(120deg,#8c53ed,#d35dc9);padding:10px 16px;border:0;border-radius:12px;color:white;font-weight:800;cursor:pointer}
+main{max-width:1250px;margin:auto;padding:25px 20px 60px}
+.hero{min-height:270px;border-radius:25px;padding:35px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(110deg,#21153c,#44235d 60%,#21162f)}
+.hero:after{content:"✦";position:absolute;right:10%;top:5px;font-size:190px;color:#ffffff12}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px;font-weight:900}
+.hero h1 span{color:#d39cff}
+.hero p{color:#ddd0ee;max-width:500px;line-height:1.7}
+.hero button{border:0;background:white;color:#301b4d;border-radius:12px;padding:13px 20px;font-weight:800;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.stat{background:var(--panel);border:1px solid #29243a;padding:17px;border-radius:16px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:24px;margin-top:8px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 17px}
+.section-head h2{font-size:21px;margin:0}
+.search{width:100%;max-width:340px;background:var(--panel);border:1px solid #39314c;padding:13px 15px;border-radius:12px;color:white;outline:none}
+.search:focus{border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
+.anime-card{background:var(--panel);border:1px solid #29243a;border-radius:15px;overflow:hidden;cursor:pointer;transition:.2s}
+.anime-card:hover{transform:translateY(-5px);border-color:var(--purple)}
+.anime-card img{width:100%;height:220px;object-fit:cover;display:block;background:#29243a}
+.card-info{padding:12px}
+.card-info h3{font-size:14px;line-height:1.4;margin:0 0 8px}
+.card-info p{font-size:11px;color:var(--muted);margin:0}
+.tag{display:inline-block;background:#382653;color:#d7b8ff;padding:5px 8px;border-radius:7px;font-size:10px;margin-bottom:8px}
+.pages{display:flex;justify-content:center;gap:12px;margin:30px}
+.pages button,.action{background:var(--panel2);border:1px solid #423354;color:white;padding:10px 16px;border-radius:10px;cursor:pointer}
+.pages button:disabled{opacity:.4}
+.panel{display:none;background:var(--panel);border:1px solid #302943;border-radius:20px;padding:24px;margin-top:22px}
+.panel.active{display:block}
+.profile-top{display:flex;gap:18px;align-items:center}
+.avatar{width:85px;height:85px;border-radius:22px;background:linear-gradient(135deg,#8651dc,#e56bce);display:grid;place-items:center;font-size:38px}
+.muted{color:var(--muted)}
+.progress{height:10px;background:#302943;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:linear-gradient(90deg,#8d55ed,#e56bce);width:0%}
+.task{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#211d30;padding:14px;border-radius:12px;margin:10px 0}
+.task button,.primary{background:linear-gradient(120deg,#8c53ed,#d35dc9);border:0;border-radius:9px;padding:10px 14px;color:white;font-weight:700;cursor:pointer}
+input{font:inherit}
+.name-input{background:#211d30;border:1px solid #49385f;color:white;border-radius:10px;padding:11px;width:100%;max-width:260px}
+.detail{display:flex;gap:24px;flex-wrap:wrap}
+.detail img{width:180px;height:260px;object-fit:cover;border-radius:14px}
+.detail-info{flex:1;min-width:220px}
+.episode-list{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:15px}
+.episode-list button{background:#29243a;color:white;border:1px solid #413754;padding:10px 4px;border-radius:8px;cursor:pointer}
+.episode-list button.done{background:#315c48;border-color:#4b9c70}
+.fav{color:#ff8ecb}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid #29233b}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#29213b;padding:13px 20px;border-radius:12px;display:none;z-index:30}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){
+ header{padding:0 15px;height:65px}nav{gap:10px}nav button{font-size:12px}
+ .logo{font-size:21px}.profile-btn{padding:9px;font-size:12px}
+ main{padding:16px 12px 40px}.hero{padding:24px;min-height:235px}
+ .stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .anime-card img{height:205px}.section-head{gap:10px;flex-wrap:wrap}
+ .search{max-width:100%}.episode-list{grid-template-columns:repeat(4,1fr)}
 }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.anime {
-  background:#252540;
-  border-radius:12px;
-  overflow:hidden;
-  cursor:pointer;
-}
-.anime img {
-  width:100%;
-  height:170px;
-  object-fit:cover;
-}
-.info {padding:10px}
-.info p {color:#bbb;font-size:12px}
-button {
-  background:#8b5cf6;
-  color:white;
-  border:0;
-  padding:11px;
-  border-radius:8px;
-  margin:4px;
-}
-#details {display:none}
-#detailImage {
-  width:100%;
-  max-height:350px;
-  object-fit:contain;
-}
-#player {
-  width:100%;
-  background:black;
-  border-radius:12px;
-  margin-top:15px;
-}
-#episodes {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:5px;
-}
-#episodes button {margin:0}
 </style>
 </head>
 <body>
 
-<h1>🎌 AnimeLand</h1>
+<header>
+ <div class="logo" onclick="home()">Anime<span>Land</span></div>
+ <nav>
+  <button onclick="home()">Bosh sahifa</button>
+  <button onclick="showFavorites()">Sevimlilar</button>
+  <button onclick="showTasks()">Topshiriqlar</button>
+ </nav>
+ <button class="profile-btn" onclick="showProfile()">👤 Profil</button>
+</header>
 
-<div id="home">
-  <input id="search" placeholder="🔍 Anime qidirish...">
-  <p id="status">Anime yuklanmoqda...</p>
-  <div class="grid" id="animeList"></div>
-  <button id="more">Yana anime yuklash</button>
-</div>
+<main>
+ <div id="homePage">
+  <section class="hero">
+   <div>
+    <h1>Anime olamiga <span>xush kelibsiz!</span></h1>
+    <p>Sevimli animelaringizni toping, yangi qahramonlar bilan tanishing va AnimeLand’da ball to‘plang!</p>
+    <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Anime ko‘rish →</button>
+   </div>
+  </section>
 
-<div id="details">
-  <button onclick="goBack()">⬅ Orqaga</button>
-  <h2 id="title"></h2>
-  <img id="detailImage">
-  <p id="genre"></p>
-  <p id="count"></p>
-  <p id="description"></p>
+  <div class="stats">
+   <div class="stat"><small>⭐ Sizning ballaringiz</small><strong id="topPoints">0</strong></div>
+   <div class="stat"><small>🎬 Ko‘rilgan qismlar</small><strong id="topWatched">0</strong></div>
+   <div class="stat"><small>🏆 Darajangiz</small><strong id="topLevel">1</strong></div>
+  </div>
 
-  <h3>📺 Qismlar</h3>
-  <div id="episodes"></div>
+  <div class="section-head" id="catalog">
+   <h2>🔥 Mashhur animelar</h2>
+   <input class="search" id="search" placeholder="Anime qidirish..." oninput="searchAnime()">
+  </div>
+  <div class="grid" id="animeGrid"></div>
+  <div class="pages">
+   <button onclick="changePage(-1)" id="prev">← Oldingi</button>
+   <button onclick="changePage(1)" id="next">Keyingi →</button>
+  </div>
+ </div>
 
-  <h3>🎬 Anime video</h3>
-  <video id="player" controls playsinline></video>
-  <p id="videoStatus">
-    Video havolasi hali qo‘shilmagan.
-  </p>
-</div>
+ <section class="panel" id="profilePanel">
+  <h2>👤 Mening profilim</h2>
+  <div class="profile-top">
+   <div class="avatar">😎</div>
+   <div>
+    <h2 id="profileName">Anime fan</h2>
+    <p class="muted">AnimeLand a'zosi</p>
+   </div>
+  </div>
+  <h3>Ismingiz</h3>
+  <input class="name-input" id="nameInput" placeholder="Ismingizni yozing">
+  <button class="primary" onclick="saveName()">Saqlash</button>
+  <h3>🏆 Daraja <span id="level">1</span></h3>
+  <div class="progress"><div id="levelProgress"></div></div>
+  <p class="muted" id="levelText">Keyingi darajaga 100 ball kerak.</p>
+  <div class="stats">
+   <div class="stat"><small>⭐ Ball</small><strong id="points">0</strong></div>
+   <div class="stat"><small>🎬 Qismlar</small><strong id="watched">0</strong></div>
+   <div class="stat"><small>❤️ Sevimlilar</small><strong id="favoritesCount">0</strong></div>
+  </div>
+  <button class="action" onclick="home()">← Bosh sahifaga</button>
+ </section>
+
+ <section class="panel" id="tasksPanel">
+  <h2>🎯 Topshiriqlar</h2>
+  <p class="muted">Topshiriqlarni bajaring va ball to‘plang!</p>
+  <div class="task"><div><b>🎬 Birinchi anime qismini belgilang</b><p class="muted">+10 ball</p></div><button onclick="goCatalog()">Boshlash</button></div>
+  <div class="task"><div><b>❤️ Birinchi animeni sevimliga qo‘shing</b><p class="muted">+5 ball</p></div><button onclick="goCatalog()">Boshlash</button></div>
+  <div class="task"><div><b>🌟 5 ta anime qismini belgilang</b><p class="muted">+20 ball</p></div><button onclick="goCatalog()">Boshlash</button></div>
+ </section>
+
+ <section class="panel" id="detailPanel"></section>
+ <section class="panel" id="favoritesPanel">
+  <h2>❤️ Sevimli animelar</h2>
+  <div class="grid" id="favoritesGrid"></div>
+ </section>
+</main>
+
+<footer>© 2026 AnimeLand · Anime olami siz bilan! ✨</footer>
+<div class="toast" id="toast"></div>
 
 <script>
-const API = "https://graphql.anilist.co";
-
-let page = 1;
-let animeData = [];
-let currentAnime = null;
-
-// Ruxsatli MP4 video havolalarini shu yerga qo‘shing.
-// Misol: "Anime nomi": {1:"VIDEO_MANZILI"}
-const videos = {
-const videos = {
-  "Naruto": {
-    1: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+const API="https://graphql.anilist.co";
+const query=`
+query ($page:Int,$search:String) {
+ Page(page:$page,perPage:20) {
+  media(type:ANIME,sort:POPULARITY_DESC,search:$search) {
+   id title { romaji english }
+   coverImage { large }
+   episodes averageScore genres description
   }
-};
-  // "Anime nomi": {
-  //   1: "https://example.com/video1.mp4",
-  //   2: "https://example.com/video2.mp4"
-  // }
-};
+ }
+}`;
+let page=1, currentAnime=null, loading=false;
+let data=JSON.parse(localStorage.getItem("animelandData")||'{}');
+data.points=data.points||0;
+data.watched=data.watched||[];
+data.favorites=data.favorites||[];
+data.name=data.name||"Anime fan";
+data.claimed=data.claimed||[];
 
-async function loadAnime() {
-  document.getElementById("status").textContent =
-    "Yuklanmoqda...";
-
-  try {
-    const query = `
-      query ($page:Int) {
-        Page(page:$page,perPage:50) {
-          pageInfo { hasNextPage }
-          media(type:ANIME,sort:POPULARITY_DESC) {
-            id
-            title { romaji english }
-            coverImage { large }
-            description(asHtml:false)
-            episodes
-            genres
-          }
-        }
-      }
-    `;
-
-    const response = await fetch(API,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        query,
-        variables:{page}
-      })
-    });
-
-    const result = await response.json();
-    const items = result.data.Page.media;
-
-    animeData.push(...items);
-    page++;
-
-    render(animeData);
-
-    document.getElementById("status").textContent =
-      "Anime soni: " + animeData.length;
-
-    document.getElementById("more").disabled =
-      !result.data.Page.pageInfo.hasNextPage;
-
-  } catch(e) {
-    document.getElementById("status").textContent =
-      "Internet yoki server xatosi.";
-  }
+function save(){localStorage.setItem("animelandData",JSON.stringify(data));updateStats()}
+function notify(message){
+ let t=document.getElementById("toast");t.textContent=message;t.style.display="block";
+ setTimeout(()=>t.style.display="none",2200);
 }
+function titleOf(a){return a.title.english||a.title.romaji||"Anime"}
+function updateStats(){
+ let level=Math.floor(data.points/100)+1;
+ let progress=data.points%100;
+ document.getElementById("topPoints").textContent=data.points;
+ document.getElementById("topWatched").textContent=data.watched.length;
+ document.getElementById("topLevel").textContent=level;
+ document.getElementById("points").textContent=data.points;
+ document.getElementById("watched").textContent=data.watched.length;
+ document.getElementById("level").textContent=level;
+ document.getElementById("favoritesCount").textContent=data.favorites.length;
+ document.getElementById("levelProgress").style.width=progress+"%";
+ document.getElementById("levelText").textContent=(100-progress)+" ball keyingi darajaga kerak.";
+ document.getElementById("profileName").textContent=data.name;
+ document.getElementById("nameInput").value=data.name;
+}
+function hidePanels(){
+ ["profilePanel","tasksPanel","detailPanel","favoritesPanel"].forEach(id=>{
+  document.getElementById(id).classList.remove("active");
+ });
+ document.getElementById("homePage").style.display="block";
+}
+function home(){hidePanels();window.scrollTo({top:0,behavior:"smooth"});loadAnime()}
+function showProfile(){document.getElementById("homePage").style.display="none";hideOther("profilePanel");updateStats()}
+function showTasks(){document.getElementById("homePage").style.display="none";hideOther("tasksPanel")}
+function hideOther(id){
+ ["profilePanel","tasksPanel","detailPanel","favoritesPanel"].forEach(x=>document.getElementById(x).classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+function saveName(){
+ let name=document.getElementById("nameInput").value.trim();
+ if(name){data.name=name;save();notify("Ismingiz saqlandi!")}
+}
+function goCatalog(){home();document.getElementById("catalog").scrollIntoView({behavior:"smooth"})}
 
-function render(list) {
-  const box = document.getElementById("animeList");
-  box.innerHTML = "";
-
-  list.forEach(anime => {
-    const card = document.createElement("div");
-    card.className = "anime";
-
-    const img = document.createElement("img");
-    img.src = anime.coverImage.large;
-
-    const info = document.createElement("div");
-    info.className = "info";
-
-    const name = document.createElement("h3");
-    name.textContent =
-      anime.title.english || anime.title.romaji;
-
-    const genre = document.createElement("p");
-    genre.textContent = (anime.genres || []).join(", ");
-
-    info.append(name,genre);
-    card.append(img,info);
-    card.onclick = () => showDetails(anime);
-    box.appendChild(card);
+async function loadAnime(search=""){
+ if(loading)return;
+ loading=true;
+ const grid=document.getElementById("animeGrid");
+ grid.innerHTML="<p class='muted'>Animelar yuklanmoqda...</p>";
+ try{
+  const response=await fetch(API,{
+   method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({query,variables:{page,search:search||null}})
   });
+  const result=await response.json();
+  if(result.errors)throw new Error("API xatosi");
+  renderCards(result.data.Page.media,grid);
+ }catch(e){
+  grid.innerHTML="<p class='muted'>Animelarni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.</p>";
+ }
+ loading=false;
+ document.getElementById("prev").disabled=page===1;
 }
-
-function showDetails(anime) {
-  currentAnime = anime;
-
-  document.getElementById("home").style.display = "none";
-  document.getElementById("details").style.display = "block";
-
-  document.getElementById("title").textContent =
-    anime.title.english || anime.title.romaji;
-
-  document.getElementById("detailImage").src =
-    anime.coverImage.large;
-
-  document.getElementById("genre").textContent =
-    "Janr: " + anime.genres.join(", ");
-
-  document.getElementById("count").textContent =
-    "Qismlar: " + (anime.episodes || "Noma'lum");
-
-  document.getElementById("description").textContent =
-    anime.description || "Tavsif mavjud emas.";
-
-  const box = document.getElementById("episodes");
-  box.innerHTML = "";
-
-  const total = Math.min(anime.episodes || 0,300);
-
-  for(let i=1;i<=total;i++) {
-    const btn = document.createElement("button");
-    btn.textContent = i;
-    btn.onclick = () => playEpisode(anime,i);
-    box.appendChild(btn);
-  }
-
-  stopVideo();
-  window.scrollTo(0,0);
+function renderCards(list,grid){
+ grid.innerHTML="";
+ if(!list.length){grid.innerHTML="<p>Anime topilmadi.</p>";return}
+ list.forEach(a=>{
+  let card=document.createElement("div");
+  card.className="anime-card";
+  card.innerHTML=`<img src="${a.coverImage.large}" alt=""><div class="card-info"><span class="tag">⭐ ${a.averageScore||"?"}</span><h3></h3><p>${a.episodes||"?"} qism · ${a.genres.slice(0,2).join(", ")}</p></div>`;
+  card.querySelector("h3").textContent=titleOf(a);
+  card.onclick=()=>showDetails(a);
+  grid.appendChild(card);
+ });
 }
-
-function playEpisode(anime,episode) {
-  const name = anime.title.english || anime.title.romaji;
-  const url = videos[name]?.[episode];
-
-  const player = document.getElementById("player");
-  const status = document.getElementById("videoStatus");
-
-  if(!url) {
-    stopVideo();
-    status.textContent =
-      episode + "-qism uchun o‘zbekcha video havolasi hali ulanmagan.";
-    return;
-  }
-
-  player.src = url;
-  player.load();
-  player.play().catch(() => {
-    status.textContent = "Videoni ochib bo‘lmadi.";
-  });
-
-  status.textContent = name + " — " + episode + "-qism";
+function changePage(amount){page=Math.max(1,page+amount);loadAnime(document.getElementById("search").value)}
+let searchTimer;
+function searchAnime(){
+ clearTimeout(searchTimer);
+ searchTimer=setTimeout(()=>{page=1;loadAnime(document.getElementById("search").value.trim())},500);
 }
-
-function stopVideo() {
-  const player = document.getElementById("player");
-  player.pause();
-  player.removeAttribute("src");
-  player.load();
-  document.getElementById("videoStatus").textContent =
-    "Video tanlanmagan.";
+function showDetails(a){
+ currentAnime=a;
+ document.getElementById("homePage").style.display="none";
+ hideOther("detailPanel");
+ let panel=document.getElementById("detailPanel");
+ let description=(a.description||"Bu anime haqida ma'lumot mavjud emas.").replace(/<[^>]*>/g,"");
+ let isFav=data.favorites.includes(a.id);
+ let episodes=Math.min(a.episodes||12,24);
+ panel.innerHTML=`
+ <button class="action" onclick="home()">← Orqaga</button>
+ <div class="detail" style="margin-top:20px">
+ <img src="${a.coverImage.large}">
+ <div class="detail-info">
+ <h2 id="detailTitle"></h2>
+ <p class="muted">${a.genres.join(" · ")}</p>
+ <p>${a.episodes||"?"} ta qism · Reyting: ${a.averageScore||"?"}</p>
+ <p style="line-height:1.7">${description.slice(0,900)}</p>
+ <button class="primary" onclick="toggleFavorite(${a.id})">${isFav?"❤️ Sevimlidan olish":"♡ Sevimliga qo‘shish"}</button>
+ </div></div>
+ <h3>🎬 Qismlar</h3>
+ <p class="muted">Ko‘rgan qismlaringizni belgilang. Har bir qism uchun 10 ball beriladi. Bu belgilash qo‘lda amalga oshiriladi.</p>
+ <div class="episode-list" id="episodeList"></div>`;
+ panel.querySelector("#detailTitle").textContent=titleOf(a);
+ let list=panel.querySelector("#episodeList");
+ for(let i=1;i<=episodes;i++){
+  let key=a.id+"-"+i;
+  let done=data.watched.includes(key);
+  let btn=document.createElement("button");
+  btn.textContent=(done?"✓ ":"")+i+"-qism";
+  if(done)btn.className="done";
+  btn.onclick=()=>markEpisode(a.id,i,btn);
+  list.appendChild(btn);
+ }
 }
-
-function goBack() {
-  stopVideo();
-  document.getElementById("details").style.display = "none";
-  document.getElementById("home").style.display = "block";
+function markEpisode(id,ep,btn){
+ let key=id+"-"+ep;
+ if(data.watched.includes(key)){notify("Bu qism oldin belgilangan!");return}
+ data.watched.push(key);data.points+=10;
+ save();btn.className="done";btn.textContent="✓ "+ep+"-qism";
+ notify("+10 ball! Ajoyib! ⭐");
 }
-
-document.getElementById("more").onclick = loadAnime;
-
-document.getElementById("search").addEventListener("input",e => {
-  const q = e.target.value.toLowerCase();
-
-  render(animeData.filter(a =>
-    (a.title.english || a.title.romaji)
-      .toLowerCase().includes(q)
-  ));
-});
-
+function toggleFavorite(id){
+ if(data.favorites.includes(id)){
+  data.favorites=data.favorites.filter(x=>x!==id);
+  notify("Sevimlilardan olindi");
+ }else{
+  data.favorites.push(id);
+  data.points+=5;
+  notify("+5 ball! ❤️");
+ }
+ save();showDetails(currentAnime);
+}
+async function showFavorites(){
+ document.getElementById("homePage").style.display="none";
+ hideOther("favoritesPanel");
+ let grid=document.getElementById("favoritesGrid");
+ grid.innerHTML="<p class='muted'>Yuklanmoqda...</p>";
+ if(!data.favorites.length){grid.innerHTML="<p class='muted'>Hozircha sevimli animelaringiz yo‘q.</p>";return}
+ try{
+  let q=`query($ids:[Int]){Page{media(id_in:$ids,type:ANIME){id title{romaji english} coverImage{large} episodes averageScore genres description}}}`;
+  let r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,variables:{ids:data.favorites}})});
+  let result=await r.json();renderCards(result.data.Page.media,grid);
+ }catch(e){grid.innerHTML="<p>Yuklashda xatolik yuz berdi.</p>"}
+}
+updateStats();
 loadAnime();
 </script>
 </body>
