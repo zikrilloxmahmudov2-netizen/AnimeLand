@@ -14,145 +14,177 @@ body {
   color: white;
   font-family: Arial, sans-serif;
 }
-header {
-  text-align: center;
-  padding: 15px 0;
-}
-h1 { color: #a78bfa; font-size: 32px; }
-header p { color: #bbb; }
+header { text-align: center; }
+h1 { color: #a78bfa; }
 input {
   width: 100%;
   padding: 14px;
-  border: 1px solid #444;
-  border-radius: 12px;
-  background: #22223a;
+  border: 0;
+  border-radius: 10px;
+  background: #252540;
   color: white;
-  font-size: 16px;
+  margin: 15px 0;
 }
-h2 { color: #c4b5fd; margin-top: 30px; }
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
 }
 .anime {
-  background: #22223a;
-  border-radius: 14px;
+  background: #252540;
+  border-radius: 12px;
   overflow: hidden;
+  cursor: pointer;
 }
 .anime img {
   width: 100%;
-  height: 190px;
+  height: 180px;
   object-fit: cover;
 }
-.info { padding: 12px; }
-.info h3 { margin: 0 0 8px; }
+.info { padding: 10px; }
 .info p { color: #bbb; font-size: 13px; }
 button {
   background: #8b5cf6;
   color: white;
-  border: none;
-  padding: 9px 12px;
+  border: 0;
   border-radius: 8px;
+  padding: 10px;
   cursor: pointer;
 }
-#favorites p {
-  background: #22223a;
-  padding: 12px;
-  border-radius: 8px;
+#details { display: none; }
+#details img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  border-radius: 12px;
 }
-footer {
-  text-align: center;
-  color: #888;
-  margin-top: 35px;
-}
+#details p { line-height: 1.6; color: #ddd; }
+.back { margin-bottom: 20px; }
 </style>
 </head>
 <body>
 
 <header>
 <h1>🎌 AnimeLand</h1>
-<p>Your favorite anime world!</p>
+<p>Find your favorite anime!</p>
 </header>
 
-<input id="search" placeholder="🔍 Search for anime...">
-
+<div id="home">
+<input id="search" placeholder="🔍 Search anime...">
 <h2>🔥 Popular Anime</h2>
-<div class="grid" id="animeList">
-
-<div class="anime">
-<img src="https://cdn.myanimelist.net/images/anime/13/17405.jpg" alt="Naruto">
-<div class="info">
-<h3>Naruto</h3>
-<p>Adventure • Action</p>
-<p>220 Episodes</p>
-<button onclick="favorite('Naruto')">❤️ Favorite</button>
-</div>
-</div>
-
-<div class="anime">
-<img src="https://cdn.myanimelist.net/images/anime/10/47347.jpg" alt="Attack on Titan">
-<div class="info">
-<h3>Attack on Titan</h3>
-<p>Action • Fantasy</p>
-<p>25 Episodes (S1)</p>
-<button onclick="favorite('Attack on Titan')">❤️ Favorite</button>
-</div>
-</div>
-
-<div class="anime">
-<img src="https://cdn.myanimelist.net/images/anime/9/9453.jpg" alt="Death Note">
-<div class="info">
-<h3>Death Note</h3>
-<p>Mystery • Psychological</p>
-<p>37 Episodes</p>
-<button onclick="favorite('Death Note')">❤️ Favorite</button>
-</div>
-</div>
-
-<div class="anime">
-<img src="https://cdn.myanimelist.net/images/anime/1223/96541.jpg" alt="One Punch Man">
-<div class="info">
-<h3>One Punch Man</h3>
-<p>Action • Comedy</p>
-<p>12 Episodes (S1)</p>
-<button onclick="favorite('One Punch Man')">❤️ Favorite</button>
-</div>
-</div>
-
-</div>
+<div class="grid" id="animeList"></div>
 
 <h2>❤️ My Favorites</h2>
-<div id="favorites">
-<p>No favorites yet.</p>
+<div id="favorites">No favorites yet.</div>
 </div>
 
-<footer>© 2026 AnimeLand</footer>
+<div id="details">
+<button class="back" onclick="goBack()">⬅ Back</button>
+<img id="detailImage" alt="Anime poster">
+<h2 id="detailTitle"></h2>
+<p id="detailGenre"></p>
+<p id="detailEpisodes"></p>
+<p id="detailDescription"></p>
+<button id="detailFavorite">❤️ Add to favorites</button>
+</div>
 
 <script>
-let saved = [];
+const animes = [
+{
+name:"Naruto",
+genre:"Adventure, Action",
+episodes:"220",
+image:"https://cdn.myanimelist.net/images/anime/13/17405.jpg",
+description:"Naruto is a young ninja who dreams of becoming the strongest leader of his village."
+},
+{
+name:"Attack on Titan",
+genre:"Action, Fantasy",
+episodes:"25 (Season 1)",
+image:"https://cdn.myanimelist.net/images/anime/10/47347.jpg",
+description:"Humanity lives behind huge walls in a world threatened by mysterious Titans."
+},
+{
+name:"Death Note",
+genre:"Mystery, Psychological",
+episodes:"37",
+image:"https://cdn.myanimelist.net/images/anime/9/9453.jpg",
+description:"A student discovers a mysterious notebook that changes his life."
+},
+{
+name:"One Punch Man",
+genre:"Action, Comedy",
+episodes:"12 (Season 1)",
+image:"https://cdn.myanimelist.net/images/anime/1223/96541.jpg",
+description:"Saitama is a hero who can defeat his opponents with one punch."
+}
+];
 
-function favorite(name) {
-  if (saved.includes(name)) return;
-  saved.push(name);
-  let box = document.getElementById("favorites");
-  box.innerHTML = "";
-  saved.forEach(function(item) {
-    let p = document.createElement("p");
-    p.textContent = "❤️ " + item;
-    box.appendChild(p);
-  });
+let saved = [];
+let currentAnime = null;
+
+function render(list) {
+const box = document.getElementById("animeList");
+box.innerHTML = "";
+list.forEach(anime => {
+const card = document.createElement("div");
+card.className = "anime";
+card.innerHTML = `
+<img src="${anime.image}" alt="${anime.name}">
+<div class="info">
+<h3>${anime.name}</h3>
+<p>${anime.genre}</p>
+<p>${anime.episodes} episodes</p>
+<button type="button">❤️ Favorite</button>
+</div>`;
+card.onclick = () => showDetails(anime);
+card.querySelector("button").onclick = e => {
+e.stopPropagation();
+favorite(anime.name);
+};
+box.appendChild(card);
+});
 }
 
-document.getElementById("search").addEventListener("input", function() {
-  let value = this.value.toLowerCase();
-  document.querySelectorAll(".anime").forEach(function(item) {
-    item.style.display =
-      item.innerText.toLowerCase().includes(value) ? "" : "none";
-  });
-});
-</script>
+function showDetails(anime) {
+currentAnime = anime;
+document.getElementById("home").style.display = "none";
+document.getElementById("details").style.display = "block";
+document.getElementById("detailImage").src = anime.image;
+document.getElementById("detailTitle").textContent = anime.name;
+document.getElementById("detailGenre").textContent = "Genre: " + anime.genre;
+document.getElementById("detailEpisodes").textContent = "Episodes: " + anime.episodes;
+document.getElementById("detailDescription").textContent = anime.description;
+document.getElementById("detailFavorite").onclick = () => favorite(anime.name);
+}
 
+function goBack() {
+document.getElementById("details").style.display = "none";
+document.getElementById("home").style.display = "block";
+}
+
+function favorite(name) {
+if (!saved.includes(name)) saved.push(name);
+const box = document.getElementById("favorites");
+box.innerHTML = "";
+saved.forEach(item => {
+const p = document.createElement("p");
+p.textContent = "❤️ " + item;
+box.appendChild(p);
+});
+}
+
+document.getElementById("search").addEventListener("input", e => {
+const value = e.target.value.toLowerCase();
+render(animes.filter(a =>
+a.name.toLowerCase().includes(value) ||
+a.genre.toLowerCase().includes(value)
+));
+});
+
+render(animes);
+</script>
 </body>
 </html>
+
 
