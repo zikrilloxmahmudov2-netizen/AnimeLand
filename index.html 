@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnimeLand</title>
+<style>
+body {
+  background: #101020;
+  color: white;
+  font-family: Arial;
+  margin: 0;
+  padding: 20px;
+}
+h1 {
+  color: #a78bfa;
+  text-align: center;
+}
+input {
+  width: 90%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+}
+.anime {
+  background: #22223a;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 12px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎌 AnimeLand</h1>
+<p>Sevimli animelaringizni toping!</p>
+
+<input type="text" id="search" placeholder="Anime qidirish...">
+
+<div id="animeList">
+  <div class="anime">
+    <h3>Naruto</h3>
+    <p>Janr: Sarguzasht, Jangari</p>
+  </div>
+
+  <div class="anime">
+    <h3>Attack on Titan</h3>
+    <p>Janr: Fantastika, Jangari</p>
+  </div>
+
+  <div class="anime">
+    <h3>Death Note</h3>
+    <p>Janr: Psixologik, Sirli</p>
+  </div>
+</div>
+
+<script>
+document.getElementById("search").addEventListener("input", function() {
+  let value = this.value.toLowerCase();
+  document.querySelectorAll(".anime").forEach(function(anime) {
+    anime.style.display = anime.innerText.toLowerCase().includes(value)
+      ? "block" : "none";
+  });
+});
+</script>
+
+</body>
+</html>
